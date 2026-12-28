@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChessTranslate Desktop v2.0.0 — Livros de xadrez em PDF com tabuleiro e Stockfish</title>
+  <meta name="description" content="Traduza livros de xadrez em PDF para português preservando colunas, diagramas e notação internacional. Leitura de posições offline (Fenshot), tabuleiro Chess.com Neo e Stockfish WASM no Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://norival-lab.github.io/chesstranslate-releases/">
+  <meta property="og:title" content="ChessTranslate Desktop v2.0.0 — Livros de xadrez em PDF com tabuleiro e Stockfish">
+  <meta property="og:description" content="Tradução visual para português preservando colunas, diagramas e notação internacional — com leitura offline (Fenshot), tabuleiro Chess.com Neo e Stockfish WASM no Windows.">
+  <meta property="og:image" content="https://norival-lab.github.io/chesstranslate-releases/assets/hero-workspace.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ChessTranslate Desktop v2.0.0 — Livros de xadrez em PDF com tabuleiro e Stockfish">
+  <meta name="twitter:description" content="Tradução visual para português preservando colunas, diagramas e notação internacional — com leitura offline (Fenshot), tabuleiro Chess.com Neo e Stockfish WASM no Windows.">
+  <meta name="twitter:image" content="https://norival-lab.github.io/chesstranslate-releases/assets/hero-workspace.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+  <div id="topSentinel" class="top-sentinel" aria-hidden="true"></div>
+
+  <!-- 1. Navbar Fixa Glassmorphism -->
+  <header id="siteHeader" class="site-header">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand" aria-label="ChessTranslate Desktop — início">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#121a28"/>
+          <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#ecbf58" stroke-width="2.5" opacity="0.65"/>
+          <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
+        </svg>
+        <span class="brand-name">ChessTranslate</span>
+        <span class="version-pill">v2.0.0</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#antes-depois">Antes e Depois</a></li>
+          <li><a href="#demonstracao">Demonstração</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.0.0/ChessTranslate-Setup-2.0.0.exe" class="btn btn-gold btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Baixar v2.0.0</span>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="nav-menu-btn" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu de navegação">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Menu móvel" hidden>
+      <ul>
+        <li><a href="#antes-depois">Antes e Depois</a></li>
+        <li><a href="#demonstracao">Demonstração</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#como-funciona">Como Funciona</a></li>
+        <li><a href="#privacidade">Privacidade</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.0.0/ChessTranslate-Setup-2.0.0.exe" class="btn btn-gold" style="width:100%;">
+        Baixar para Windows (v2.0.0)
+      </a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- 2. Hero Editorial + Real App Showcase Frame -->
+    <section id="topo" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>ChessTranslate Desktop v2.0.0 · Windows 10/11</span>
+          </div>
+
+          <h1 class="hero-title">
+            Seus livros de xadrez em PDF, agora em português e <em>conectados ao tabuleiro</em>.
+          </h1>
+
+          <p class="hero-subtitle">
+            Tradução visual que respeita colunas, diagramas e notação internacional — com leitura de posições 100% offline, lances clicáveis e Stockfish integrados direto no seu computador.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.0.0/ChessTranslate-Setup-2.0.0.exe" class="btn btn-gold btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Baixar Instalador Windows (v2.0.0)</span>
+            </a>
+            <a href="#demonstracao" class="btn btn-ghost-border btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>Ver em ação</span>
+            </a>
+          </div>
+
+          <p class="hero-meta">ChessTranslate-Setup-2.0.0.exe · 44,5 MB · Atualização automática integrada · Grátis (BYOK)</p>
+
+          <ul class="proof-pills" aria-label="Principais garantias">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>100% Local &amp; Privado</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Diagramas Offline (Fenshot)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Tabuleiro Neo + Stockfish WASM</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Sem mensalidade · Traga sua API</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="hero-stage" style="margin-bottom:0;">
+          <div class="float-chip float-chip--1" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 15-2 5L9 9l11 4-5 2Z"/></svg>
+            <span>Lances clicáveis no texto</span>
+          </div>
+          <div class="float-chip float-chip--2" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
+            <span>Diagrama lido offline (Fenshot)</span>
+          </div>
+          <div class="float-chip float-chip--3" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Stockfish WASM + Cloud Eval</span>
+          </div>
+
+          <div class="window-frame">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="window-title">ChessTranslate Desktop — TAIMANOV-BIBLE-REVISED (2).pdf · Pág. 11</div>
+              <div class="window-controls">
+                <span class="window-badge">Local · Offline-Ready</span>
+                <button type="button" class="chrome-btn"
+                  data-lightbox-src="./assets/hero-workspace.png"
+                  data-lightbox-title="ChessTranslate Desktop v2.0.0 — Estudo completo (Taimanov pág. 11)"
+                  data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro estilo Chess.com Neo com Stockfish à direita.">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Ampliar</span>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="window-media"
+              data-lightbox-src="./assets/hero-workspace.png"
+              data-lightbox-title="ChessTranslate Desktop v2.0.0 — Estudo completo (Taimanov pág. 11)"
+              data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro estilo Chess.com Neo com Stockfish à direita."
+              aria-label="Ampliar captura principal do ChessTranslate Desktop">
+              <img
+                src="./assets/hero-workspace.png"
+                alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida de livro de xadrez em duas colunas à esquerda e o painel do tabuleiro estilo Chess.com Neo com barra de avaliação e linhas do Stockfish à direita."
+                width="1320"
+                height="840"
+                fetchpriority="high"
+                decoding="sync">
+            </button>
+          </div>
+          <figcaption class="hero-caption">
+            Captura real do app aberto com <em>The Sicilian Taimanov</em> (pág. 11) — lances traduzidos, diagramas recortados do PDF e tabuleiro Neo com Stockfish WASM ao vivo.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Antes vs. Depois (Interactive Comparison Slider) -->
+    <section id="antes-depois" class="section section-deep">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Reconstrução Editorial</div>
+          <h2 class="section-title">Não é texto colado por cima. É a página <em>remontada para estudar</em>.</h2>
+          <p class="section-lead">
+            Em vez de depender de OCR quebrado, o ChessTranslate lê visualmente cada página, traduz a prosa para português natural, preserva lances e figurinhas intactos e recorta os diagramas originais em alta resolução.
+          </p>
+        </div>
+
+        <div class="compare-wrap" data-reveal>
+          <div class="compare-controls" role="group" aria-label="Atalhos de comparação">
+            <button type="button" class="preset-btn" data-compare-pos="100">PDF Original</button>
+            <button type="button" class="preset-btn is-active" data-compare-pos="50">Dividir 50 / 50</button>
+            <button type="button" class="preset-btn" data-compare-pos="0">Traduzida + Tabuleiro</button>
+          </div>
+
+          <div id="compareStage" class="compare-stage">
+            <img
+              src="./assets/compare-after-translated.png"
+              alt="Mesma página 11 traduzida para português brasileiro com layout limpo, figurinhas de peças preservadas, diagrama recortado em alta definição e tabuleiro interativo ao lado."
+              width="1280"
+              height="800"
+              loading="lazy">
+            <div class="compare-before">
+              <img
+                src="./assets/compare-before-original.png"
+                alt="Página 11 original em inglês do livro de xadrez sobre a Defesa Siciliana Taimanov exibida no visualizador PDF do ChessTranslate."
+                width="1280"
+                height="800"
+                loading="lazy">
+            </div>
+            <div class="compare-divider" aria-hidden="true"></div>
+            <div class="compare-handle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+            </div>
+            <span class="compare-label compare-label--before">PDF Original (Inglês)</span>
+            <span class="compare-label compare-label--after">Traduzida + Tabuleiro Neo</span>
+            <input
+              id="compareRange"
+              class="compare-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Comparar PDF original em inglês com a página traduzida e tabuleiro do ChessTranslate">
+          </div>
+
+          <div class="compare-points">
+            <div class="mini-point">
+              <h3>2 colunas e sumários fiéis</h3>
+              <p>Mantém hierarquia de títulos, caixas de resumo, notas e tabelas sem embaralhar colunas.</p>
+            </div>
+            <div class="mini-point">
+              <h3>Notação internacional intacta</h3>
+              <p><span class="san-chip">Nf3</span> <span class="san-chip">13...Ne5</span> <span class="san-chip">O-O-O</span> e avaliações (<span class="mono">! ? ± ∞</span>) preservadas em figurinhas SVG ou letras.</p>
+            </div>
+            <div class="mini-point">
+              <h3>Cache permanente no PC</h3>
+              <p>Traduziu uma página? Ela fica salva no seu disco para abrir instantaneamente nas próximas sessões.</p>
+            </div>
+          </div>
+
+          <aside class="monograph-callout" aria-label="Exemplo real de preservação de notação">
+            <p class="monograph-quote">
+              “À primeira vista parece perigoso para as Pretas, mas podemos repelir o ataque.”
+              <span>Trecho real reconstruído da pág. 11 de <em>The Sicilian Taimanov</em> — prosa em PT-BR com variantes intactas.</span>
+            </p>
+            <div class="monograph-tokens" aria-label="Lances preservados">
+              <span class="paper-san">7... Nxd4</span>
+              <span class="paper-san">9. O-O-O</span>
+              <span class="paper-san">15... h5!!</span>
+              <span class="paper-san">d6 ∞</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Demonstrações em Ação (Tabs + 3 Real GIFs) -->
+    <section id="demonstracao" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Veja na Prática</div>
+          <h2 class="section-title">Do texto do livro à <em>análise profunda</em> em um clique.</h2>
+          <p class="section-lead">
+            Três cenas reais gravadas no ChessTranslate Desktop v2.0.0 com o PDF original da Siciliana Taimanov — sem cortes nem simulações.
+          </p>
+        </div>
+
+        <div class="demo-tabs-wrap" data-reveal>
+          <div id="demoTablist" class="demo-tablist" role="tablist" aria-label="Demonstrações em vídeo animado">
+            <button type="button" id="demoTab1" class="demo-tab" role="tab" aria-selected="true" data-panel-id="demoPanel1">
+              1. Lances clicáveis &amp; Stockfish
+            </button>
+            <button type="button" id="demoTab2" class="demo-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="demoPanel2">
+              2. Modos de leitura &amp; Temas
+            </button>
+            <button type="button" id="demoTab3" class="demo-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="demoPanel3">
+              3. Diagramas offline &amp; Editor
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-panels" data-reveal>
+          <!-- Panel 1 -->
+          <div id="demoPanel1" class="demo-panel" role="tabpanel" aria-labelledby="demoTab1" tabindex="0">
+            <div class="demo-panel-inner">
+              <div class="window-frame">
+                <div class="window-bar">
+                  <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="window-title">Lances clicáveis + Tabuleiro Neo + Stockfish</div>
+                  <div class="window-controls">
+                    <button type="button" class="chrome-btn demo-pause-btn" data-state="playing" aria-label="Pausar animação">
+                      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                      <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <span class="pause-label">Pausar</span>
+                    </button>
+                    <button type="button" class="chrome-btn"
+                      data-lightbox-src="./assets/demo-clickable-moves-stockfish.gif"
+                      data-lightbox-title="Lances clicáveis + Tabuleiro Chess.com Neo + Stockfish ao vivo"
+                      data-lightbox-alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov, movendo as peças no tabuleiro Neo e atualizando o Stockfish.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      <span>Ampliar</span>
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="window-media"
+                  data-lightbox-src="./assets/demo-clickable-moves-stockfish.gif"
+                  data-lightbox-title="Lances clicáveis + Tabuleiro Chess.com Neo + Stockfish ao vivo"
+                  data-lightbox-alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov."
+                  aria-label="Ampliar animação de lances clicáveis e Stockfish">
+                  <img
+                    class="demo-stage-img"
+                    src="./assets/demo-clickable-moves-stockfish-poster.png"
+                    data-gif="./assets/demo-clickable-moves-stockfish.gif"
+                    data-poster="./assets/demo-clickable-moves-stockfish-poster.png"
+                    alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov, movendo as peças no tabuleiro estilo Chess.com Neo e atualizando ao vivo a barra de avaliação e as variantes do Stockfish."
+                    width="1040"
+                    height="660"
+                    loading="lazy">
+                </button>
+              </div>
+
+              <div class="demo-copy">
+                <div class="demo-step-label">Cena 01 · Estudo Sincronizado</div>
+                <h3>Clique em qualquer lance do livro e acompanhe no tabuleiro</h3>
+                <p>Cada lance traduzido vira um botão vivo na árvore de variantes. Ao clicar em uma linha da página 11 do Taimanov, o tabuleiro estilo Chess.com (peças Neo) acompanha a posição, atualiza a barra de avaliação e calcula respostas com Stockfish WASM em tempo real.</p>
+                <ul class="demo-highlights">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Árvore de variantes com destaque dourado</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Navegação rápida pelas setas ← / →</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modo Exploração Livre + retorno em 1 clique</span></li>
+                </ul>
+                <div class="demo-hint">Dica: clique em qualquer GIF para abrir em tela cheia.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2 -->
+          <div id="demoPanel2" class="demo-panel" role="tabpanel" aria-labelledby="demoTab2" hidden="until-found">
+            <div class="demo-panel-inner">
+              <div class="window-frame">
+                <div class="window-bar">
+                  <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="window-title">Modos de Leitura + Temas + Notação</div>
+                  <div class="window-controls">
+                    <button type="button" class="chrome-btn demo-pause-btn" data-state="playing" aria-label="Pausar animação">
+                      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                      <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <span class="pause-label">Pausar</span>
+                    </button>
+                    <button type="button" class="chrome-btn"
+                      data-lightbox-src="./assets/demo-reader-modes-themes.gif"
+                      data-lightbox-title="Modos Traduzida, Lado a Lado, Original + Temas Papel, Sépia e Escuro"
+                      data-lightbox-alt="Animação alternando os modos de exibição Traduzida, Lado a Lado e Original, temas de papel e estilo de notação.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      <span>Ampliar</span>
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="window-media"
+                  data-lightbox-src="./assets/demo-reader-modes-themes.gif"
+                  data-lightbox-title="Modos Traduzida, Lado a Lado, Original + Temas Papel, Sépia e Escuro"
+                  data-lightbox-alt="Animação alternando modos de exibição, temas e estilo de notação."
+                  aria-label="Ampliar animação de modos de leitura e temas">
+                  <img
+                    class="demo-stage-img"
+                    src="./assets/demo-reader-modes-themes-poster.png"
+                    data-gif="./assets/demo-reader-modes-themes.gif"
+                    data-poster="./assets/demo-reader-modes-themes-poster.png"
+                    alt="Animação alternando os modos de exibição Traduzida, Lado a Lado e Original, mudando o tema da página entre Papel, Sépia e Escuro e trocando a notação entre figurinhas SVG e letras internacionais."
+                    width="1040"
+                    height="660"
+                    loading="lazy"
+                    fetchpriority="low">
+                </button>
+              </div>
+
+              <div class="demo-copy">
+                <div class="demo-step-label">Cena 02 · Conforto Visual</div>
+                <h3>Leia do seu jeito: Traduzida, Lado a Lado ou PDF Original</h3>
+                <p>Alterne em um clique entre a página traduzida, a conferência lado a lado com o PDF original ou a visualização pura do livro. Ajuste o papel entre claro, sépia e escuro, escolha a largura da coluna e alterne entre figurinhas SVG ou letras internacionais.</p>
+                <ul class="demo-highlights">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Temas Papel, Sépia e Escuro no menu rápido Aa</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>4 larguras de página + controle fino de fonte</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Figurinhas SVG ↔ Letras (K, Q, R, B, N)</span></li>
+                </ul>
+                <div class="demo-hint">A troca de página entre Original e Traduzida permanece sincronizada.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3 -->
+          <div id="demoPanel3" class="demo-panel" role="tabpanel" aria-labelledby="demoTab3" hidden="until-found">
+            <div class="demo-panel-inner">
+              <div class="window-frame">
+                <div class="window-bar">
+                  <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="window-title">Fenshot Offline + Editor de Posição + Setas</div>
+                  <div class="window-controls">
+                    <button type="button" class="chrome-btn demo-pause-btn" data-state="playing" aria-label="Pausar animação">
+                      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                      <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                      <span class="pause-label">Pausar</span>
+                    </button>
+                    <button type="button" class="chrome-btn"
+                      data-lightbox-src="./assets/demo-fenshot-editor-arrows.gif"
+                      data-lightbox-title="Leitura offline de diagramas (Fenshot), Editor de Posição e Setas Táticas"
+                      data-lightbox-alt="Animação clicando no botão de cavalo de um diagrama para reconhecê-lo offline com Fenshot, abrindo o editor de posição e desenhando setas táticas.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      <span>Ampliar</span>
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="window-media"
+                  data-lightbox-src="./assets/demo-fenshot-editor-arrows.gif"
+                  data-lightbox-title="Leitura offline de diagramas (Fenshot), Editor de Posição e Setas Táticas"
+                  data-lightbox-alt="Animação clicando no botão de cavalo de um diagrama para reconhecê-lo offline com Fenshot."
+                  aria-label="Ampliar animação do Fenshot, editor e setas">
+                  <img
+                    class="demo-stage-img"
+                    src="./assets/demo-fenshot-editor-arrows-poster.png"
+                    data-gif="./assets/demo-fenshot-editor-arrows.gif"
+                    data-poster="./assets/demo-fenshot-editor-arrows-poster.png"
+                    alt="Animação clicando no botão de cavalo de um diagrama para reconhecê-lo offline com Fenshot, invertendo a cor de uma peça com clique direito no editor de posição, alternando a vez de jogar e desenhando setas táticas no tabuleiro."
+                    width="1040"
+                    height="660"
+                    loading="lazy"
+                    fetchpriority="low">
+                </button>
+              </div>
+
+              <div class="demo-copy">
+                <div class="demo-step-label">Cena 03 · 100% Offline</div>
+                <h3>Reconhecimento offline com Fenshot e editor completo de posição</h3>
+                <p>Clique no ícone do cavalo em qualquer diagrama para carregar a posição localmente via ONNX/WASM — sem gastar sua cota de IA. Precisa ajustar algo? Abra o Editor para inverter a cor de uma peça com o botão direito, trocar a vez ou desenhar setas táticas no tabuleiro.</p>
+                <ul class="demo-highlights">
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fenshot rodando em Web Worker (sem travar a UI)</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Clique direito inverte cor; Shift+direito apaga</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setas táticas e destaque de casas com botão direito</span></li>
+                </ul>
+                <div class="demo-hint">Zero cota de API consumida para ler diagramas.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bento Grid de Funcionalidades (12 Colunas) -->
+    <section id="recursos" class="section section-deep">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Projetado para Enxadristas</div>
+          <h2 class="section-title">Cada detalhe resolve uma <em>dor real</em> de quem estuda por livros.</h2>
+          <p class="section-lead">
+            Sem recursos de enfeite: ferramentas precisas para traduzir sem erros de lance, calcular sem spoilers e rodar leve em qualquer PC Windows.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1 (7 col.) -->
+          <article class="bento-card bento-card--wide" data-reveal>
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Auditoria anti-alucinação &amp; edição com botão direito</h3>
+              <p>Livros antigos com figurinhas enganam modelos comuns. A auditoria rigorosa faz uma segunda conferência visual em recortes ampliados, protegendo desambiguações (<span class="mono">N1e2</span>, <span class="mono">Rbe1!</span>) e roques longos (<span class="mono">O-O-O</span>). Lances ilegais ganham alerta visual — e um clique direito abre a correção instantânea com sugestões legais.</p>
+            </div>
+            <button type="button" class="bento-thumb"
+              data-lightbox-src="./assets/bento-move-edit.png"
+              data-lightbox-title="Correção instantânea de lances com o botão direito"
+              data-lightbox-alt="Menu flutuante de edição rápida de lance no ChessTranslate exibindo ícones de peças e campo de texto."
+              aria-label="Ampliar prévia do popover de correção de lance">
+              <img src="./assets/bento-move-edit.png" alt="Menu flutuante de edição rápida de lance no ChessTranslate exibindo ícones para trocar a peça em um clique e campo de edição manual." width="1040" height="660" loading="lazy">
+            </button>
+            <span class="bento-tag">2ª conferência visual · Clique direito para corrigir</span>
+          </article>
+
+          <!-- Card 2 (5 col.) -->
+          <article class="bento-card bento-card--side" data-reveal style="--reveal-delay: 60ms;">
+            <div>
+              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+              </div>
+              <h3>Estude em inglês, 100% offline</h3>
+              <p>Já lê bem em inglês e quer só a mesa de estudo? Abra o livro no modo Original sem configurar nenhuma chave de API, selecione qualquer diagrama com o recorte manual e jogue com Fenshot + Stockfish.</p>
+            </div>
+            <button type="button" class="bento-thumb"
+              data-lightbox-src="./assets/bento-manual-crop.png"
+              data-lightbox-title="Recorte manual de diagrama direto no PDF em inglês (100% offline)"
+              data-lightbox-alt="Ferramenta de recorte manual selecionando um diagrama na página original em inglês para reconhecimento offline."
+              aria-label="Ampliar prévia do recorte manual de diagrama">
+              <img src="./assets/bento-manual-crop.png" alt="Ferramenta de recorte manual selecionando um diagrama diretamente na página original em inglês para reconhecimento offline no tabuleiro." width="1040" height="660" loading="lazy">
+            </button>
+            <span class="bento-tag">Recorte manual no PDF · Zero API</span>
+          </article>
+
+          <!-- Card 3 (5 col.) -->
+          <article class="bento-card bento-card--side" data-reveal>
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
+              </div>
+              <h3>Multi-provedor BYOK com fallback automático</h3>
+              <p>Comece com sua chave gratuita do Google Gemini (<span class="mono">gemini-3.5-flash-lite</span>) ou use ChatGPT (OpenAI) e Grok (xAI). Cadastre até 2 provedores extras: se bater limite (429) ou erro (503), o app troca sozinho e segue traduzindo.</p>
+            </div>
+            <button type="button" class="bento-thumb"
+              data-lightbox-src="./assets/bento-providers-settings.png"
+              data-lightbox-title="Configuração multi-provedor BYOK — Gemini, ChatGPT e Grok"
+              data-lightbox-alt="Janela de configurações mostrando seleção de provedor principal Gemini e slots de fallback para ChatGPT e Grok."
+              aria-label="Ampliar prévia das configurações de provedores">
+              <img src="./assets/bento-providers-settings.png" alt="Janela de configurações do ChessTranslate mostrando a seleção do provedor principal Gemini e dois provedores opcionais de fallback para ChatGPT e Grok." width="1040" height="660" loading="lazy">
+            </button>
+            <span class="bento-tag">Gemini · ChatGPT · Grok · Fallback 2º e 3º</span>
+          </article>
+
+          <!-- Card 4 (7 col.) -->
+          <article class="bento-card bento-card--wide" data-reveal style="--reveal-delay: 60ms;">
+            <div>
+              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <h3>Stockfish WASM, Lichess Cloud Eval, Syzygy e Modo Sem Spoiler</h3>
+              <p>Calcule offline com Stockfish WASM ou acelere com Lichess Cloud Eval e Tablebase Syzygy em finais com até 7 peças. Ative o <strong>Modo Sem Spoiler</strong> para iniciar a engine pausada em cada diagrama e treinar seu cálculo antes de revelar a avaliação.</p>
+            </div>
+            <div class="metric-row">
+              <div class="metric-pill">
+                <strong>MultiPV 1–3</strong>
+                <span>Até 3 melhores linhas simultâneas</span>
+              </div>
+              <div class="metric-pill">
+                <strong>Depth 12–24</strong>
+                <span>Controle total de profundidade</span>
+              </div>
+              <div class="metric-pill">
+                <strong>Syzygy ≤ 7 peças</strong>
+                <span>Consulta exata em finais no Lichess</span>
+              </div>
+              <div class="metric-pill">
+                <strong>Sem Spoiler</strong>
+                <span>Engine pausada ao abrir diagramas</span>
+              </div>
+            </div>
+            <span class="bento-tag">Stockfish local + Lichess online opcional</span>
+          </article>
+
+          <!-- Card 5 (6 col.) -->
+          <article class="bento-card bento-card--half" data-reveal>
+            <div>
+              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <h3>Modo Leve para notebooks modestos</h3>
+              <p>Estudando em um notebook com pouca RAM ou processador básico? O Modo Leve enxuga o cache em memória, evita varreduras automáticas ao folhear e ajusta o Stockfish para profundidade 12 / 1 linha — sem Electron pesado.</p>
+            </div>
+            <div class="bento-benchmark">
+              <div>
+                <strong>0,17 ms</strong>
+                <span>listagem de 200 págs. em cache</span>
+              </div>
+              <div>
+                <strong>Web Worker</strong>
+                <span>Fenshot fora da thread principal</span>
+              </div>
+            </div>
+            <span class="bento-tag">Otimizado para baixa RAM e CPU</span>
+          </article>
+
+          <!-- Card 6 (6 col.) -->
+          <article class="bento-card bento-card--half" data-reveal style="--reveal-delay: 60ms;">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              </div>
+              <h3>Instalação limpa &amp; atualização automática verificada</h3>
+              <p>Sem Node.js, Python ou extensões para configurar: janela nativa sobre o Edge/Chrome já instalado no Windows. Quando sai versão nova no GitHub Releases, o app valida a integridade criptográfica <strong>SHA-256</strong> e atualiza em 1 clique.</p>
+            </div>
+            <div class="bento-benchmark">
+              <div>
+                <strong>44,5 MB</strong>
+                <span>instalador único Windows 64-bit</span>
+              </div>
+              <div>
+                <strong>SHA-256</strong>
+                <span>verificação antes de instalar</span>
+              </div>
+            </div>
+            <span class="bento-tag">Auto-update via GitHub Releases</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Como Funciona em 3 Passos -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Do Download ao Estudo em 2 Minutos</div>
+          <h2 class="section-title">Três passos simples para <em>começar hoje</em>.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card" data-reveal>
+            <div class="step-num">01</div>
+            <h3>Instale em 1 clique</h3>
+            <p>Baixe e execute o <span class="mono">ChessTranslate-Setup-2.0.0.exe</span> (44,5 MB). Sem instalar Node.js, Python ou extensões — ele abre em janela própria usando o navegador já presente no Windows.</p>
+          </article>
+          <article class="step-card" data-reveal style="--reveal-delay: 70ms;">
+            <div class="step-num">02</div>
+            <h3>Cole sua chave gratuita (opcional)</h3>
+            <p>Para traduzir PDFs, crie uma chave gratuita no Google AI Studio (Gemini) — ou use OpenAI/Grok — e cole em Configurações. Quer apenas ler em inglês com tabuleiro e Stockfish? Pule este passo.</p>
+          </article>
+          <article class="step-card" data-reveal style="--reveal-delay: 140ms;">
+            <div class="step-num">03</div>
+            <h3>Abra seu PDF e estude</h3>
+            <p>Arraste qualquer livro de xadrez para a janela. Traduza página a página, em janela antecipada ou em segundo plano, clique nos lances e analise cada posição direto no tabuleiro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Privacidade, BYOK & Zero Lock-in -->
+    <section id="privacidade" class="section section-deep">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Transparência e Controle Total</div>
+          <h2 class="section-title">Seus livros, suas chaves e seu disco. <em>Sem intermediários</em>.</h2>
+          <p class="section-lead">
+            O ChessTranslate não tem login, não coleta telemetria e não cobra mensalidade. Você é dono da sua biblioteca e escolhe exatamente como usar.
+          </p>
+        </div>
+
+        <div class="privacy-grid">
+          <article class="privacy-card" data-reveal>
+            <h3>Chaves diretas (BYOK)</h3>
+            <p>Suas chaves de API (Gemini, OpenAI, Grok ou token opcional do Lichess) ficam gravadas apenas em arquivo local no seu PC. As requisições vão direto do seu computador para o provedor escolhido.</p>
+          </article>
+          <article class="privacy-card" data-reveal style="--reveal-delay: 70ms;">
+            <h3>Cache e biblioteca 100% locais</h3>
+            <p>O servidor local escuta estritamente em <span class="mono">127.0.0.1</span>. Traduções, histórico de leitura, glossário enxadrístico personalizado e configurações ficam salvos em <span class="mono">%APPDATA%\ChessTranslate</span>.</p>
+          </article>
+          <article class="privacy-card" data-reveal style="--reveal-delay: 140ms;">
+            <h3>Zero aprisionamento (Zero Lock-in)</h3>
+            <p>Não quer depender de nenhuma API? Use o app 100% offline no modo Original com leitura de diagramas Fenshot e Stockfish WASM. Copie qualquer FEN em 1 clique ou abra direto no Lichess.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ (Native <details> Accordion, No Headings Inside <summary>) -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Perguntas Frequentes</div>
+          <h2 class="section-title">Dúvidas comuns antes de baixar</h2>
+        </div>
+
+        <div class="faq-wrap" data-reveal>
+          <div class="faq-toolbar">
+            <button type="button" id="faqToggleAllBtn" class="btn btn-ghost-border btn-sm" aria-expanded="false">Expandir todas</button>
+          </div>
+
+          <div id="faqList" class="faq-list">
+            <details class="faq-item">
+              <summary>O ChessTranslate Desktop é realmente gratuito?</summary>
+              <div class="faq-answer">
+                <p>Sim. O aplicativo para Windows é gratuito e não tem mensalidade nem plano “Pro”. Ele segue o modelo BYOK (<em>Bring Your Own Key</em>): para traduzir páginas com IA, você conecta sua própria chave de API diretamente no programa.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Preciso pagar por uma chave de API para traduzir livros?</summary>
+              <div class="faq-answer">
+                <p>Não obrigatoriamente. O modelo padrão é o Gemini 3.5 Flash Lite (Google), que oferece cota gratuita no Google AI Studio — suficiente para estudar dezenas de páginas por dia respeitando o intervalo entre chamadas. Se preferir maior volume ou outros modelos, também há suporte nativo a ChatGPT (OpenAI) e Grok (xAI), além de fallback automático entre provedores.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Funciona em PDFs antigos, escaneados ou cheios de figurinhas de peças?</summary>
+              <div class="faq-answer">
+                <p>Sim — esse é exatamente o ponto forte do programa. Como o ChessTranslate envia a imagem da página (e recortes ampliados em alta resolução) para modelos de visão, ele não quebra em PDFs escaneados ou com fontes de figurinhas corrompidas. Ainda inclui auditoria anti-alucinação em 2ª passada e correção manual em 1 clique com o botão direito.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Vai travar em um notebook mais fraco ou com pouca memória RAM?</summary>
+              <div class="faq-answer">
+                <p>Não precisa de computador gamer. Diferente de apps baseados em Electron pesado, o ChessTranslate abre uma janela leve usando o Edge ou Chrome já instalado no Windows. Além disso, traz o Modo Leve nas configurações, que reduz o uso de RAM, pausa o reconhecimento automático ao folhear e limita o Stockfish a 1 linha (profundidade 12).</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>O ChessTranslate substitui o ChessBase ou o Lichess?</summary>
+              <div class="faq-answer">
+                <p>Ele complementa ambos. O ChessBase continua imbatível para grandes bases de partidas (<span class="mono">.cbh/.pgn</span>) e preparação profissional; o ChessTranslate resolve o que faltava no estudo de livros em PDF: ler em português sem quebrar notação, testar variantes sem alternar janelas e capturar diagramas offline. Com 1 clique você copia o FEN ou abre a posição direto no Lichess.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Como funcionam as atualizações do programa no Windows?</summary>
+              <div class="faq-answer">
+                <p>O próprio aplicativo verifica discretamente se há uma versão mais nova no GitHub Releases. Quando houver atualização, basta clicar no aviso na barra superior (ou em Configurações → Sobre &amp; Atualizações): o ChessTranslate baixa o novo instalador, confirma a integridade criptográfica SHA-256 e aplica a atualização automaticamente.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA Final -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <h2>Pronto para destravar aquela estante de <em>PDFs em inglês</em>?</h2>
+          <p>Instale o ChessTranslate Desktop v2.0.0 em segundos e transforme seu próximo livro de xadrez em estudo ativo.</p>
+          <div class="hero-ctas">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.0.0/ChessTranslate-Setup-2.0.0.exe" class="btn btn-gold btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Baixar ChessTranslate v2.0.0 (.exe · 44,5 MB)</span>
+            </a>
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.0.0" class="btn btn-ghost-border btn-lg" target="_blank" rel="noopener noreferrer">
+              <span>Ver release e notas no GitHub</span>
+            </a>
+          </div>
+          <div class="sha-row">
+            <span>SHA-256: c30f7d06…3857c8</span>
+            <button type="button" id="shaCopyBtn" class="sha-copy-btn" data-hash="c30f7d062b55d8bf35462f015f782bed886a6a9c90038558dc040305613857c8">Copiar hash</button>
+          </div>
+          <p class="req-line">Requisitos: Windows 10 ou 11 (64-bit) · Microsoft Edge, Google Chrome, Brave, Opera ou Vivaldi instalado.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#121a28"/>
+            <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#ecbf58" stroke-width="2.5" opacity="0.65"/>
+            <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
+          </svg>
+          <span class="brand-name">ChessTranslate Desktop</span>
+          <span class="version-pill">v2.0.0</span>
+        </div>
+        <p>Software desktop local (BYOK). Nenhuma chave de API é incluída no programa; cada usuário utiliza suas próprias credenciais junto aos provedores (Google Gemini, OpenAI, xAI). ChessTranslate não é afiliado ao Chess.com, Lichess ou ChessBase.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#antes-depois">Antes e Depois</a></li>
+        <li><a href="#demonstracao">Demonstração</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#privacidade">Privacidade</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Global Screenshot / GIF Lightbox (<dialog closedby="any">) -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <h1 id="lightboxTitle" class="lightbox-title">Prévia do ChessTranslate Desktop</h1>
+        <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Fechar prévia" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="./assets/favicon.svg" alt="">
+      </figure>
+    </div>
+  </dialog>
+</body>
+</html>
