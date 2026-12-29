@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChessTranslate Desktop v2.1.1 — Livros de xadrez em PDF em 25 idiomas com tabuleiro e Stockfish</title>
-  <meta name="description" content="Traduza livros de xadrez em PDF para 25 idiomas (com RTL) preservando colunas, diagramas e notação internacional. Interface em 8 idiomas, suporte a DeepSeek/Gemini/ChatGPT/Grok, leitura offline (Fenshot) e Stockfish WASM no Windows.">
+  <title>ChessTranslate Desktop v2.2.0 — Livros de xadrez em PDF em 25 idiomas, EPUB 3 e Stockfish</title>
+  <meta name="description" content="Traduza livros de xadrez em PDF para 25 idiomas (com RTL), exporte em EPUB 3, estude com peças Cburnett e Stockfish WASM, largura 100% fluida e chaves protegidas no Gerenciador de Credenciais do Windows.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://norival-lab.github.io/chesstranslate-releases/">
-  <meta property="og:title" content="ChessTranslate Desktop v2.1.1 — Livros de xadrez em PDF em 25 idiomas com tabuleiro e Stockfish">
-  <meta property="og:description" content="Tradução visual para 25 idiomas (com RTL), interface em 8 idiomas, DeepSeek/Gemini/ChatGPT/Grok, leitura offline (Fenshot), tabuleiro Chess.com Neo e Stockfish WASM no Windows.">
+  <meta property="og:title" content="ChessTranslate Desktop v2.2.0 — Livros de xadrez em PDF em 25 idiomas, EPUB 3 e Stockfish">
+  <meta property="og:description" content="Tradução visual para 25 idiomas (com RTL), exportação EPUB 3, peças Cburnett, Stockfish WASM e cofre seguro de credenciais no Windows.">
   <meta property="og:image" content="https://norival-lab.github.io/chesstranslate-releases/assets/hero-workspace.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ChessTranslate Desktop v2.1.1 — Livros de xadrez em PDF em 25 idiomas com tabuleiro e Stockfish">
-  <meta name="twitter:description" content="Tradução visual para 25 idiomas (com RTL), interface em 8 idiomas, DeepSeek/Gemini/ChatGPT/Grok, leitura offline (Fenshot), tabuleiro Chess.com Neo e Stockfish WASM no Windows.">
+  <meta name="twitter:title" content="ChessTranslate Desktop v2.2.0 — Livros de xadrez em PDF em 25 idiomas, EPUB 3 e Stockfish">
+  <meta name="twitter:description" content="Tradução visual para 25 idiomas (com RTL), exportação EPUB 3, peças Cburnett, Stockfish WASM e cofre seguro de credenciais no Windows.">
   <meta name="twitter:image" content="https://norival-lab.github.io/chesstranslate-releases/assets/hero-workspace.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
           <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
         </svg>
         <span class="brand-name">ChessTranslate</span>
-        <span class="version-pill">v2.1.1</span>
+        <a href="#atualizacoes" class="version-pill" title="Ver histórico de atualizações">v2.2.0</a>
       </a>
 
       <nav aria-label="Navegação principal">
@@ -43,16 +43,16 @@
           <li><a href="#antes-depois">Antes e Depois</a></li>
           <li><a href="#demonstracao">Demonstração</a></li>
           <li><a href="#recursos">Recursos</a></li>
-          <li><a href="#como-funciona">Como Funciona</a></li>
           <li><a href="#privacidade">Privacidade</a></li>
+          <li><a href="#atualizacoes">Atualizações</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.1.1/ChessTranslate-Setup-2.1.1.exe" class="btn btn-gold btn-sm">
+        <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe" class="btn btn-gold btn-sm">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Baixar v2.1.1</span>
+          <span>Baixar v2.2.0</span>
         </a>
         <button type="button" id="mobileMenuBtn" class="nav-menu-btn" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu de navegação">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -65,12 +65,12 @@
         <li><a href="#antes-depois">Antes e Depois</a></li>
         <li><a href="#demonstracao">Demonstração</a></li>
         <li><a href="#recursos">Recursos</a></li>
-        <li><a href="#como-funciona">Como Funciona</a></li>
         <li><a href="#privacidade">Privacidade</a></li>
+        <li><a href="#atualizacoes">Atualizações</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.1.1/ChessTranslate-Setup-2.1.1.exe" class="btn btn-gold" style="width:100%;">
-        Baixar para Windows (v2.1.1)
+      <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe" class="btn btn-gold" style="width:100%;">
+        Baixar para Windows (v2.2.0)
       </a>
     </nav>
   </header>
@@ -82,29 +82,28 @@
         <div class="hero-content">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>ChessTranslate Desktop v2.1.1 · Windows 10/11</span>
+            <span>ChessTranslate Desktop v2.2.0 · Windows 10/11</span>
           </div>
 
           <h1 class="hero-title">
-            Seus livros de xadrez em PDF, traduzidos para <em>25 idiomas</em> e conectados ao tabuleiro.
+            Seus livros de xadrez em PDF, traduzidos para <em>25 idiomas</em> e exportáveis em EPUB 3.
           </h1>
 
           <p class="hero-subtitle">
-            Tradução visual que respeita colunas, diagramas e notação internacional — com interface em 8 idiomas, suporte a Gemini, DeepSeek, ChatGPT e Grok, leitura de posições 100% offline e Stockfish no seu PC.
+            Tradução visual fiel com colunas, diagramas e notação internacional — peças Cburnett, leitura 100% offline, Stockfish no PC, largura 100% fluida e chaves protegidas no cofre nativo do Windows.
           </p>
 
           <div class="hero-ctas">
-            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.1.1/ChessTranslate-Setup-2.1.1.exe" class="btn btn-gold btn-lg">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe" class="btn btn-gold btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Baixar Instalador Windows (v2.1.1)</span>
+              <span>Baixar Instalador Windows (v2.2.0)</span>
             </a>
-            <a href="#demonstracao" class="btn btn-ghost-border btn-lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <span>Ver em ação</span>
+            <a href="#atualizacoes" class="btn btn-ghost-border btn-lg">
+              <span>O que há de novo</span>
             </a>
           </div>
 
-          <p class="hero-meta">ChessTranslate-Setup-2.1.1.exe · 44,6 MB · Atualização automática integrada · Grátis (BYOK)</p>
+          <p class="hero-meta">ChessTranslate-Setup-2.2.0.exe · 44,7 MB · Atualização automática integrada · Grátis (BYOK)</p>
 
           <ul class="proof-pills" aria-label="Principais garantias">
             <li>
@@ -148,7 +147,7 @@
                 <span class="window-badge">Local · Offline-Ready</span>
                 <button type="button" class="chrome-btn"
                   data-lightbox-src="./assets/hero-workspace.png"
-                  data-lightbox-title="ChessTranslate Desktop v2.1.1 — Estudo completo (Taimanov pág. 11)"
+                  data-lightbox-title="ChessTranslate Desktop v2.2.0 — Estudo completo (Taimanov pág. 11)"
                   data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro estilo Chess.com Neo com Stockfish à direita.">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                   <span>Ampliar</span>
@@ -157,7 +156,7 @@
             </div>
             <button type="button" class="window-media"
               data-lightbox-src="./assets/hero-workspace.png"
-              data-lightbox-title="ChessTranslate Desktop v2.1.1 — Estudo completo (Taimanov pág. 11)"
+              data-lightbox-title="ChessTranslate Desktop v2.2.0 — Estudo completo (Taimanov pág. 11)"
               data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro estilo Chess.com Neo com Stockfish à direita."
               aria-label="Ampliar captura principal do ChessTranslate Desktop">
               <img
@@ -648,7 +647,7 @@
           <article class="step-card" data-reveal>
             <div class="step-num">01</div>
             <h3>Instale em 1 clique</h3>
-            <p>Baixe e execute o <span class="mono">ChessTranslate-Setup-2.1.1.exe</span> (44,6 MB). Sem instalar Node.js, Python ou extensões — ele abre em janela própria usando o navegador já presente no Windows.</p>
+            <p>Baixe e execute o <span class="mono">ChessTranslate-Setup-2.2.0.exe</span> (44,7 MB). Sem instalar Node.js, Python ou extensões — ele abre em janela própria usando o navegador já presente no Windows.</p>
           </article>
           <article class="step-card" data-reveal style="--reveal-delay: 70ms;">
             <div class="step-num">02</div>
@@ -687,6 +686,34 @@
           <article class="privacy-card" data-reveal style="--reveal-delay: 140ms;">
             <h3>Zero aprisionamento (Zero Lock-in)</h3>
             <p>Não quer depender de nenhuma API? Use o app 100% offline no modo Original com leitura de diagramas Fenshot e Stockfish WASM. Copie qualquer FEN em 1 clique ou abra direto no Lichess.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7.5 Histórico de Atualizações (#atualizacoes) -->
+    <section id="atualizacoes" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Histórico de Atualizações</div>
+          <h2 class="section-title">Tudo o que mudou em cada versão</h2>
+          <p class="section-subtitle">Sempre que sair uma nova versão, os detalhes ficam registrados aqui — com link direto para compartilhar.</p>
+        </div>
+
+        <div id="changelogMount" class="changelog-wrap" data-reveal>
+          <article id="v2.2.0" class="changelog-featured">
+            <div class="cl-head">
+              <div class="cl-badges">
+                <span class="cl-version-pill">v2.2.0</span>
+                <span class="cl-status-pill">Versão atual</span>
+                <span class="cl-date">29/12/2026</span>
+              </div>
+            </div>
+            <p class="cl-summary">Exportação em EPUB 3, cache individual por livro, peças Cburnett (Wikimedia Commons), botão rápido da engine/barra de avaliação, largura 100% fluida com slider livre e cofre seguro de credenciais no Windows.</p>
+            <div class="cl-actions">
+              <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe" class="btn btn-gold btn-sm">Baixar v2.2.0</a>
+              <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.2.0" class="btn btn-ghost-border btn-sm" target="_blank" rel="noopener noreferrer">Ver release no GitHub</a>
+            </div>
           </article>
         </div>
       </div>
@@ -764,19 +791,19 @@
       <div class="container">
         <div class="cta-banner" data-reveal>
           <h2>Pronto para destravar aquela estante de <em>livros de xadrez em PDF</em>?</h2>
-          <p>Instale o ChessTranslate Desktop v2.1.1 em segundos e transforme seu próximo livro em estudo ativo — no seu idioma.</p>
+          <p>Instale o ChessTranslate Desktop v2.2.0 em segundos e transforme seu próximo livro em estudo ativo — no seu idioma.</p>
           <div class="hero-ctas">
-            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.1.1/ChessTranslate-Setup-2.1.1.exe" class="btn btn-gold btn-lg">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe" class="btn btn-gold btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Baixar ChessTranslate v2.1.1 (.exe · 44,6 MB)</span>
+              <span>Baixar ChessTranslate v2.2.0 (.exe · 44,7 MB)</span>
             </a>
-            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.1.1" class="btn btn-ghost-border btn-lg" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.2.0" class="btn btn-ghost-border btn-lg" target="_blank" rel="noopener noreferrer">
               <span>Ver release e notas no GitHub</span>
             </a>
           </div>
           <div class="sha-row">
-            <span>SHA-256: 2bb9e270…98faea</span>
-            <button type="button" id="shaCopyBtn" class="sha-copy-btn" data-hash="2bb9e270c0fa71990f71f1c414f02f952f654c33ca32ea85612053e78898faea">Copiar hash</button>
+            <span>SHA-256: 7bec076f…6bcfd8</span>
+            <button type="button" id="shaCopyBtn" class="sha-copy-btn" data-hash="7bec076fa03e76ef8fc1cf968a435acc3e38451181c90004818423bb916bcfd8">Copiar hash</button>
           </div>
           <p class="req-line">Requisitos: Windows 10 ou 11 (64-bit) · Microsoft Edge, Google Chrome, Brave, Opera ou Vivaldi instalado.</p>
         </div>
@@ -794,17 +821,19 @@
             <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
           </svg>
           <span class="brand-name">ChessTranslate Desktop</span>
-          <span class="version-pill">v2.1.1</span>
+          <span class="version-pill">v2.2.0</span>
         </div>
         <p>Software desktop local (BYOK). Nenhuma chave de API é incluída no programa; cada usuário utiliza suas próprias credenciais junto aos provedores (Google Gemini, DeepSeek, OpenAI, xAI). ChessTranslate não é afiliado ao Chess.com, Lichess ou ChessBase.</p>
+        <p style="margin-top:6px;font-size:12px;opacity:.72">Peças de xadrez padrão (Cburnett) por Colin M.L. Burnett via <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">CC BY-SA 3.0</a>).</p>
       </div>
       <ul class="footer-links">
         <li><a href="#antes-depois">Antes e Depois</a></li>
         <li><a href="#demonstracao">Demonstração</a></li>
         <li><a href="#recursos">Recursos</a></li>
         <li><a href="#privacidade">Privacidade</a></li>
+        <li><a href="#atualizacoes">Atualizações</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+        <li><a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.2.0" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
       </ul>
     </div>
   </footer>

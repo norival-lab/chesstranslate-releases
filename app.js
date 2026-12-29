@@ -272,7 +272,160 @@
     });
   }
 
-  /* 8. Progressive Compositor-Only Scroll Reveals */
+  /* 8. Changelog History (#atualizacoes) hydrated from ./changelog.json */
+  const changelogMount = document.getElementById('changelogMount');
+  const formatBrDate = (iso) => {
+    const raw = String(iso || '').slice(0, 10);
+    const parts = raw.split('-');
+    if (parts.length !== 3) return raw;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  };
+  const makeEl = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  };
+  const buildReleaseGroup = (titleText, items, kind) => {
+    const list = Array.isArray(items) ? items.filter((it) => it && (it.title || it.description)) : [];
+    if (!list.length) return null;
+    const col = makeEl('div', `cl-group cl-group--${kind}`);
+    const heading = makeEl('h4', 'cl-group-title', titleText);
+    col.appendChild(heading);
+    const ul = makeEl('ul', 'cl-list');
+    for (const item of list) {
+      const li = makeEl('li', 'cl-item');
+      if (item.title) li.appendChild(makeEl('strong', 'cl-item-title', item.title));
+      if (item.description) li.appendChild(makeEl('span', 'cl-item-desc', item.description));
+      ul.appendChild(li);
+    }
+    col.appendChild(ul);
+    return col;
+  };
+  const renderChangelog = (data) => {
+    if (!changelogMount || !Array.isArray(data?.releases) || !data.releases.length) return;
+    const repo = data.repo || 'norival-lab/chesstranslate-releases';
+    const latestVer = String(data.latestVersion || data.releases[0].version || '').replace(/^v/i, '');
+    const latestInfo = data.latest || {};
+    const frag = document.createDocumentFragment();
+
+    const [latest, ...older] = data.releases;
+    if (latest) {
+      const ver = String(latest.version || '').replace(/^v/i, '');
+      const loc = latest.locales?.['pt-BR'] || latest.locales?.en || {};
+      const card = makeEl('article', 'changelog-featured');
+      card.id = `v${ver}`;
+
+      const top = makeEl('div', 'cl-head');
+      const badges = makeEl('div', 'cl-badges');
+      badges.appendChild(makeEl('span', 'cl-version-pill', `v${ver}`));
+      if (ver === latestVer) badges.appendChild(makeEl('span', 'cl-status-pill', 'Versão atual'));
+      if (latest.releasedAt) badges.appendChild(makeEl('span', 'cl-date', formatBrDate(latest.releasedAt)));
+      top.appendChild(badges);
+
+      const copyBtn = makeEl('button', 'cl-copy-link', 'Copiar link desta versão');
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', async () => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#v${ver}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        copyBtn.textContent = 'Link copiado!';
+        setTimeout(() => { copyBtn.textContent = 'Copiar link desta versão'; }, 1800);
+      });
+      top.appendChild(copyBtn);
+      card.appendChild(top);
+
+      if (loc.summary) {
+        card.appendChild(makeEl('p', 'cl-summary', loc.summary));
+      }
+
+      const grid = makeEl('div', 'cl-grid');
+      const featCol = buildReleaseGroup('Novidades', loc.features, 'feat');
+      const fixCol = buildReleaseGroup('Correções & Segurança', loc.fixes, 'fix');
+      if (featCol) grid.appendChild(featCol);
+      if (fixCol) grid.appendChild(fixCol);
+      if (grid.childNodes.length) card.appendChild(grid);
+
+      const actions = makeEl('div', 'cl-actions');
+      if (latestInfo.downloadUrl) {
+        const dl = makeEl('a', 'btn btn-gold btn-sm', `Baixar v${ver}`);
+        dl.href = latestInfo.downloadUrl;
+        actions.appendChild(dl);
+      }
+      const ghLink = makeEl('a', 'btn btn-ghost-border btn-sm', 'Ver release no GitHub');
+      ghLink.href = `https://github.com/${repo}/releases/tag/v${ver}`;
+      ghLink.target = '_blank';
+      ghLink.rel = 'noopener noreferrer';
+      actions.appendChild(ghLink);
+      card.appendChild(actions);
+      frag.appendChild(card);
+    }
+
+    if (older.length) {
+      const olderWrap = makeEl('div', 'changelog-older');
+      olderWrap.appendChild(makeEl('h3', 'cl-older-heading', 'Versões anteriores'));
+      for (const rel of older) {
+        const ver = String(rel.version || '').replace(/^v/i, '');
+        const loc = rel.locales?.['pt-BR'] || rel.locales?.en || {};
+        const det = makeEl('details', 'changelog-accordion');
+        det.id = `v${ver}`;
+
+        const sum = makeEl('summary', 'cl-acc-summary');
+        const left = makeEl('span', 'cl-acc-left');
+        left.appendChild(makeEl('span', 'cl-version-pill cl-version-pill--muted', `v${ver}`));
+        if (rel.releasedAt) left.appendChild(makeEl('span', 'cl-date', formatBrDate(rel.releasedAt)));
+        if (loc.summary) left.appendChild(makeEl('span', 'cl-acc-excerpt', loc.summary));
+        sum.appendChild(left);
+        det.appendChild(sum);
+
+        const body = makeEl('div', 'cl-acc-body');
+        if (loc.summary) body.appendChild(makeEl('p', 'cl-summary cl-summary--compact', loc.summary));
+        const grid = makeEl('div', 'cl-grid');
+        const featCol = buildReleaseGroup('Novidades', loc.features, 'feat');
+        const fixCol = buildReleaseGroup('Correções & Segurança', loc.fixes, 'fix');
+        if (featCol) grid.appendChild(featCol);
+        if (fixCol) grid.appendChild(fixCol);
+        if (grid.childNodes.length) body.appendChild(grid);
+        const ghOld = makeEl('a', 'cl-old-gh-link', `Ver v${ver} no GitHub →`);
+        ghOld.href = `https://github.com/${repo}/releases/tag/v${ver}`;
+        ghOld.target = '_blank';
+        ghOld.rel = 'noopener noreferrer';
+        body.appendChild(ghOld);
+        det.appendChild(body);
+        olderWrap.appendChild(det);
+      }
+      frag.appendChild(olderWrap);
+    }
+
+    changelogMount.replaceChildren(frag);
+
+    const hash = (window.location.hash || '').replace(/^#/, '');
+    if (hash && /^v\d+\.\d+\.\d+$/.test(hash)) {
+      const target = document.getElementById(hash);
+      if (target) {
+        if (target.tagName === 'DETAILS') target.open = true;
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+  };
+  if (changelogMount && window.location.protocol !== 'file:') {
+    fetch('./changelog.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (data) renderChangelog(data); })
+      .catch(() => {});
+  }
+
+  /* 9. Progressive Compositor-Only Scroll Reveals */
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('has-reveal');
     const revealItems = [...document.querySelectorAll('[data-reveal]')];

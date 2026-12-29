@@ -1,0 +1,227 @@
+{
+  "latestVersion": "2.2.0",
+  "repo": "norival-lab/chesstranslate-releases",
+  "latest": {
+    "version": "2.2.0",
+    "installerName": "ChessTranslate-Setup-2.2.0.exe",
+    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe",
+    "sha256": "7bec076fa03e76ef8fc1cf968a435acc3e38451181c90004818423bb916bcfd8",
+    "sizeBytes": 46857766,
+    "releasedAt": "2026-12-29"
+  },
+  "releases": [
+    {
+      "version": "2.2.0",
+      "releasedAt": "2026-12-29",
+      "notes": "Exportação em EPUB 3, cache individual por livro, peças Cburnett (Wikimedia Commons), botão rápido da engine/eval-bar, largura 100% fluida com slider livre e cofre seguro de credenciais no Windows.",
+      "locales": {
+        "pt-BR": {
+          "summary": "Grande atualização focada em leitura, segurança e portabilidade: exporte seus livros traduzidos em EPUB 3, gerencie caches por livro, use peças Cburnett oficiais, ajuste a largura livremente até 100% da tela e proteja suas chaves de API no cofre nativo do Windows.",
+          "features": [
+            {
+              "title": "Exportação de livros traduzidos em EPUB 3",
+              "description": "Gere arquivos .epub a qualquer momento usando as páginas já traduzidas em cache, com capítulos organizados, diagramas preservados, suporte a RTL e 4 opções de capa (página 1 original, upload externo com prompt pronto, capa editorial offline ou sem capa)."
+            },
+            {
+              "title": "Cache individual por livro",
+              "description": "Visualize o espaço ocupado por cada livro em Configurações → Programa → Cache em Disco e exclua apenas um livro específico sem apagar o cache dos demais."
+            },
+            {
+              "title": "Peças Cburnett (Wikimedia Commons) como padrão",
+              "description": "Os 12 SVGs clássicos do conjunto Cburnett (CC BY-SA 3.0) agora vêm embutidos 100% offline como padrão do tabuleiro, mantendo Neo e Clássico como opções."
+            },
+            {
+              "title": "Botão rápido de Engine + Barra de Avaliação",
+              "description": "Novo ícone minimalista na barra do tabuleiro para ligar ou desligar a engine e a barra lateral de avaliação em 1 clique, sem precisar abrir as Configurações."
+            },
+            {
+              "title": "Largura 100% fluida + slider livre (45%–100%)",
+              "description": "Removido o limite fixo de 1440px. Em monitores grandes ou ultrawide, a página agora ocupa 100% da janela ou qualquer porcentagem escolhida pelo slider no menu Aa e nas Configurações."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Segurança: cofre nativo do Windows para chaves de API",
+              "description": "A chave principal, os provedores de fallback e o token do Lichess agora são salvos no Gerenciador de Credenciais do Windows (com fallback DPAPI) em vez de texto puro no settings.json. A migração é automática e a interface exibe apenas o estado mascarado (••••XXXX)."
+            },
+            {
+              "title": "Proteção de origem no servidor local",
+              "description": "As rotas /api/* agora validam os cabeçalhos Host e Origin, bloqueando requisições vindas de outros sites abertos no navegador (HTTP 403)."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Major update focused on reading, security, and portability: export translated books to EPUB 3, manage disk cache per book, enjoy official Cburnett pieces, resize pages freely up to 100% of your display, and protect API keys inside Windows Credential Manager.",
+          "features": [
+            {
+              "title": "EPUB 3 export for translated books",
+              "description": "Export cached translated pages to .epub at any time with chapter grouping, embedded diagrams, RTL support, and 4 cover modes (original page 1, custom upload with ready-to-copy prompt, offline editorial cover, or none)."
+            },
+            {
+              "title": "Per-book disk cache management",
+              "description": "Inspect storage used by each book under Settings → Program → Disk Cache and remove individual books without affecting others."
+            },
+            {
+              "title": "Cburnett chess pieces (Wikimedia Commons) by default",
+              "description": "The 12 classic Cburnett SVGs (CC BY-SA 3.0) are now bundled 100% offline as the default piece set, with Neo and Classic still available."
+            },
+            {
+              "title": "Quick Engine + Evaluation Bar toggle button",
+              "description": "New minimalist icon right on the board controls bar to turn the engine and side evaluation bar ON or OFF with a single click."
+            },
+            {
+              "title": "True 100% fluid width + custom slider (45%–100%)",
+              "description": "Removed the fixed 1440px cap so large and ultrawide monitors can fill 100% of the window or any custom percentage via the Aa popover and Settings."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Security: Windows Credential Manager vault for API keys",
+              "description": "Primary API key, fallback keys, and optional Lichess token are now stored in Windows Credential Manager (with DPAPI fallback) instead of plaintext settings.json, silently migrated on upgrade, and masked in the UI (••••XXXX)."
+            },
+            {
+              "title": "Local server Origin/Host hardening",
+              "description": "All /api/* routes now validate Host and Origin headers to reject cross-origin browser requests with HTTP 403."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "2.1.1",
+      "releasedAt": "2026-12-29",
+      "notes": "DeepSeek (deepseek-flash), interface em 8 idiomas, tradução de livros para 25 idiomas (com RTL), nova aba de APIs, cache isolado por idioma e ajuste da tela inicial em monitores menores.",
+      "locales": {
+        "pt-BR": {
+          "summary": "Esta atualização adiciona suporte ao DeepSeek, idioma da interface e tradução de livros em dezenas de idiomas, além de uma aba dedicada para APIs e correções importantes de cache.",
+          "features": [
+            {
+              "title": "Suporte à API DeepSeek (deepseek-flash)",
+              "description": "Novo provedor multimodal econômico com fallback automático em limite (429), falta de saldo (402) ou erro temporário (503)."
+            },
+            {
+              "title": "Interface em 8 idiomas",
+              "description": "Troque menus, botões e mensagens instantaneamente entre Português, Inglês, Espanhol, Russo, Alemão, Francês, Italiano e Polonês."
+            },
+            {
+              "title": "Tradução de livros para 25 idiomas (com suporte RTL)",
+              "description": "Escolha o idioma de saída dos livros com glossários dedicados, prompts adaptados e isolamento correto dos lances em idiomas da direita para a esquerda (Árabe, Persa e Hebraico)."
+            },
+            {
+              "title": "Nova aba APIs e visual renovado",
+              "description": "Configuração de provedores e fallback separada em aba própria, seletores escuros padronizados e tela inicial atualizada."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Cache em disco isolado por idioma",
+              "description": "Corrigido problema em que traduzir a mesma página em outro idioma sobrescrevia o cache anterior. Agora cada idioma preserva seu próprio cache sem gastar novas chamadas de API."
+            },
+            {
+              "title": "Preservação de alfabetos e notação multilíngue",
+              "description": "Sanitização ajustada para não remover chinês, japonês, coreano, hindi ou árabe, conversão explícita de iniciais de peças cirílicas/europeias (ex.: Кр=K, Ф=Q, Л=R, С=B, К=N) e detecção de vez de jogar em diagramas para 8 idiomas."
+            },
+            {
+              "title": "Maior resiliência em respostas da API",
+              "description": "Proteção contra respostas JSON em branco e tratamento adequado de HTTP 402 sem tentativas desnecessárias de retry."
+            },
+            {
+              "title": "Tela inicial ajustada para monitores menores",
+              "description": "Corrigido o corte no topo do card inicial em telas de menor altura (ex.: 1366×768), mantendo logo, recursos e Livros Recentes totalmente visíveis."
+            }
+          ]
+        },
+        "en": {
+          "summary": "This update adds DeepSeek support, an 8-language interface, 25 book translation output languages with RTL support, a dedicated APIs tab, and key cache isolation fixes.",
+          "features": [
+            {
+              "title": "DeepSeek API support (deepseek-flash)",
+              "description": "New cost-effective multimodal provider with automatic fallback on rate limits (429), insufficient balance (402), or temporary errors (503)."
+            },
+            {
+              "title": "8-language app interface",
+              "description": "Instantly switch menus, buttons, and messages across Portuguese, English, Spanish, Russian, German, French, Italian, and Polish."
+            },
+            {
+              "title": "25 book translation languages (with RTL support)",
+              "description": "Choose the output language for translated books with scoped chess glossaries, parameterized prompts, and LTR-isolated chess moves for RTL scripts (Arabic, Persian, Hebrew)."
+            },
+            {
+              "title": "Dedicated APIs tab & refreshed UI",
+              "description": "Provider and fallback settings moved to their own tab, unified dark dropdown pickers, and updated welcome screen."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Per-language disk cache isolation",
+              "description": "Fixed an issue where translating the same page into another language overwrote the previous cached translation. Each language now keeps its own independent cache."
+            },
+            {
+              "title": "Script-safe sanitization & multilingual chess notation",
+              "description": "Preserves Chinese, Japanese, Korean, Hindi, and Arabic scripts, adds Cyrillic/European piece-letter conversion guidance (e.g., Кр=K, Ф=Q, Л=R, С=B, К=N), and extends diagram turn detection across 8 languages."
+            },
+            {
+              "title": "Stronger API response resilience",
+              "description": "Added empty/whitespace JSON guard and fast-fail HTTP 402 handling without wasted retries."
+            },
+            {
+              "title": "Welcome screen layout on compact displays",
+              "description": "Fixed top clipping of the welcome card on shorter screens (e.g., 1366×768), keeping the logo, highlights, and Recent Books cleanly visible."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "2.0.0",
+      "releasedAt": "2026-12-27",
+      "notes": "Lançamento do instalador desktop Windows (Node SEA + Inno Setup), tradução visual de PDFs, reconhecimento offline de diagramas (Fenshot), tabuleiro de estudo com Stockfish WASM e Lichess Cloud Eval/Tablebase.",
+      "locales": {
+        "pt-BR": {
+          "summary": "Primeira versão empacotada como aplicativo desktop leve para Windows, unindo tradução visual de livros de xadrez, leitura offline de diagramas e estudo interativo com engine.",
+          "features": [
+            {
+              "title": "Tradução visual fiel de PDFs de xadrez",
+              "description": "Preserva colunas, tabelas, cabeçalhos, figurinhas e diagramas com suporte a Gemini, ChatGPT e Grok."
+            },
+            {
+              "title": "Tabuleiro de estudo + leitura offline (Fenshot)",
+              "description": "Clique ou recorte qualquer diagrama para montá-lo no tabuleiro 100% offline e siga lances clicáveis diretamente no texto."
+            },
+            {
+              "title": "Stockfish WASM + Lichess integrados",
+              "description": "Análise local via Web Worker com fallback de Lichess Cloud Eval, Syzygy Tablebase (≤ 7 peças) e Modo Sem Spoiler."
+            },
+            {
+              "title": "Instalador único com atualização automática",
+              "description": "Empacotado em executável Windows leve (sem Electron) com verificação SHA-256 nas atualizações."
+            }
+          ],
+          "fixes": []
+        },
+        "en": {
+          "summary": "First packaged lightweight Windows desktop release combining visual chess PDF translation, offline diagram recognition, and interactive engine study.",
+          "features": [
+            {
+              "title": "Faithful visual chess PDF translation",
+              "description": "Preserves columns, tables, headers, figurines, and diagrams with Gemini, ChatGPT, and Grok support."
+            },
+            {
+              "title": "Study board + offline diagram reader (Fenshot)",
+              "description": "Click or crop any diagram to load it 100% offline and follow clickable moves right from the page."
+            },
+            {
+              "title": "Integrated Stockfish WASM + Lichess",
+              "description": "Local Web Worker analysis with Lichess Cloud Eval, Syzygy Tablebase (<= 7 pieces), and Spoiler-Free mode."
+            },
+            {
+              "title": "Single Windows installer with auto-updates",
+              "description": "Lightweight Node SEA executable (no Electron bloat) with SHA-256 update verification."
+            }
+          ],
+          "fixes": []
+        }
+      }
+    }
+  ]
+}
