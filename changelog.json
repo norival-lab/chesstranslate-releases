@@ -1,15 +1,90 @@
 {
-  "latestVersion": "2.2.0",
+  "latestVersion": "2.3.0",
   "repo": "norival-lab/chesstranslate-releases",
   "latest": {
-    "version": "2.2.0",
-    "installerName": "ChessTranslate-Setup-2.2.0.exe",
-    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.2.0/ChessTranslate-Setup-2.2.0.exe",
-    "sha256": "7bec076fa03e76ef8fc1cf968a435acc3e38451181c90004818423bb916bcfd8",
-    "sizeBytes": 46857766,
-    "releasedAt": "2026-12-29"
+    "version": "2.3.0",
+    "installerName": "ChessTranslate-Setup-2.3.0.exe",
+    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe",
+    "sha256": "12a773dc70d76a7273c89f2710c50712a6731820245a3660649b3da6ee900328",
+    "sizeBytes": 46891776,
+    "releasedAt": "2026-12-30"
   },
   "releases": [
+    {
+      "version": "2.3.0",
+      "releasedAt": "2026-12-30",
+      "notes": "Motor offline opcional de alta precisão (chessimg2pos v2, MIT), leitura e autocorreção inteligente de lances (backtracking K↔B↔Q, 1↔l, c↔e, lances espaçados e notação descritiva), recorte blindado 1:1 de diagramas, botão minimalista Lido/Original (Alt+O) no Editor e novo visual Esmeralda Editorial para os lances (Normal, Ativo, Autocorrigido e Revisar).",
+      "sitePreview": {
+        "src": "./assets/move-states-v230.png",
+        "title": "Guia visual da nova marcação de lances (v2.3.0)",
+        "alt": "Guia visual dos 4 estados de marcação de lances no ChessTranslate v2.3.0: Normal, Ativo, Autocorrigido e Revisar nos temas Papel e Escuro",
+        "caption": "Nova marcação Esmeralda Editorial (v2.3.0): Normal, Ativo, Autocorrigido e Revisar — clique na imagem para ampliar."
+      },
+      "locales": {
+        "pt-BR": {
+          "summary": "Grande salto em precisão na leitura de diagramas e lances: motor offline opcional chessimg2pos v2 (MIT), autocorreção inteligente de OCR, recorte blindado 1:1, botão minimalista Lido/Original no Editor e novo visual Esmeralda Editorial para os lances (Normal, Ativo, Autocorrigido e Revisar).",
+          "features": [
+            {
+              "title": "Motor offline de alta precisão opcional (chessimg2pos v2 · MIT)",
+              "description": "Baixe sob demanda em Configurações → Tabuleiro (com verificação SHA-256). Com o modelo instalado, diagramas recortados usam o chessimg2pos v2 automaticamente (~98% de confiança mínima) e páginas inteiras continuam usando o Fenshot."
+            },
+            {
+              "title": "Leitura e autocorreção inteligente de lances",
+              "description": "Backtracking multi-ply para figurinhas parecidas (K↔B↔Q), correção segura 1↔l e c↔e (recusando empates ambíguos), promoções sem peça, ancoragem completa de variantes, rótulos inline A)/B)/B2.1), lances espaçados (ex.: 9. Q xb7, †/‡) e suporte automático à notação descritiva inglesa (P-K4, Kt-KB3, Castles)."
+            },
+            {
+              "title": "Novo visual Esmeralda Editorial para os lances",
+              "description": "Sem amarelo forte nem ondinhas: Normal (negrito limpo), Ativo (esmeralda com barra inferior), Autocorrigido (barra e pontinho verde — botão direito revisa) e Revisar (fundo coral suave e pontinho vermelho — botão direito sugere correção)."
+            },
+            {
+              "title": "Botão minimalista Lido | Original no Editor (Alt+O)",
+              "description": "Ícone discreto exclusivo do modo Editor para sobrepor a imagem original do diagrama no mesmo quadrado do tabuleiro, sem poluir a barra principal durante o estudo."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Recorte blindado 1:1 de diagramas",
+              "description": "Recuperação geométrica da moldura quando fileiras ou colunas vêm cortadas (evitando amputar as fileiras 1–2) e nova tentativa automática com recorte quadrado expandido (1,28×) quando a leitura inicial falha."
+            },
+            {
+              "title": "Validação de legalidade e vez de jogar",
+              "description": "Detecção visual do quadradinho lateral (vazado = Brancas, sólido preto = Pretas), validação explícita da regra absoluta de xeque no rei adversário e destaque amarelo nas casas de baixa confiança."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Major leap in diagram and move recognition accuracy: optional chessimg2pos v2 (MIT) offline engine, smart OCR move repair, bulletproof 1:1 diagram cropping, minimalist Read/Original toggle in the Editor, and the new Emerald Editorial move highlight style (Normal, Active, Auto-corrected, Review).",
+          "features": [
+            {
+              "title": "Optional high-accuracy offline engine (chessimg2pos v2 · MIT)",
+              "description": "Download on demand under Settings → Board (SHA-256 verified). Once installed, cropped diagrams automatically use chessimg2pos v2 (~98% min confidence) while full uncropped pages stay on Fenshot."
+            },
+            {
+              "title": "Smart move parsing & OCR auto-repair",
+              "description": "Multi-ply lookalike backtracking (K↔B↔Q), safe 1↔l and c↔e repair (never guessing ambiguous ties), bare promotions, full-sequence variation anchoring, inline A)/B)/B2.1) branches, spaced digital notation (e.g. 9. Q xb7, †/‡), and automatic English descriptive notation (P-K4, Kt-KB3, Castles)."
+            },
+            {
+              "title": "New Emerald Editorial move highlights",
+              "description": "No harsh yellow or wavy underlines: Normal (clean bold), Active (emerald tint + bottom bar), Auto-corrected (subtle emerald bar & dot — right-click to review), and Review (soft coral tint & red dot — right-click for suggestions)."
+            },
+            {
+              "title": "Minimalist Read | Original toggle inside the Editor (Alt+O)",
+              "description": "Discreet icon-only button strictly inside Edit Mode that overlays the original printed diagram in the exact board frame without cluttering study controls."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Bulletproof 1:1 diagram cropping",
+              "description": "Geometric board-frame recovery when ranks or files are clipped (preventing missing rank 1–2 cuts) plus automatic 1.28× expanded square retry whenever initial recognition fails."
+            },
+            {
+              "title": "Legality & side-to-move validation",
+              "description": "Visual detection of printed side-to-move margin squares (hollow = White, solid black = Black), explicit opponent-in-check rule validation, and amber ring highlights on uncertain squares."
+            }
+          ]
+        }
+      }
+    },
     {
       "version": "2.2.0",
       "releasedAt": "2026-12-29",

@@ -356,6 +356,25 @@
       if (fixCol) grid.appendChild(fixCol);
       if (grid.childNodes.length) card.appendChild(grid);
 
+      if (latest.sitePreview?.src) {
+        const fig = makeEl('figure', 'cl-preview');
+        const btn = makeEl('button', 'cl-preview-btn');
+        btn.type = 'button';
+        btn.dataset.lightboxSrc = latest.sitePreview.src;
+        btn.dataset.lightboxTitle = latest.sitePreview.title || `Novidades da v${ver}`;
+        btn.dataset.lightboxAlt = latest.sitePreview.alt || btn.dataset.lightboxTitle;
+        const img = makeEl('img', 'cl-preview-img');
+        img.src = latest.sitePreview.src;
+        img.alt = latest.sitePreview.alt || '';
+        img.loading = 'lazy';
+        btn.appendChild(img);
+        fig.appendChild(btn);
+        if (latest.sitePreview.caption) {
+          fig.appendChild(makeEl('figcaption', 'cl-preview-caption', latest.sitePreview.caption));
+        }
+        card.appendChild(fig);
+      }
+
       const actions = makeEl('div', 'cl-actions');
       if (latestInfo.downloadUrl) {
         const dl = makeEl('a', 'btn btn-gold btn-sm', `Baixar v${ver}`);
