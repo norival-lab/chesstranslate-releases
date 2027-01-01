@@ -64,12 +64,8 @@
     }
   }
 
-  /* 4. Interactive Demo Showcase Tabs + Pause/Play GIF Controls (WCAG 2.2.2) */
-  const tablist = document.getElementById('demoTablist');
-  const tabs = tablist ? [...tablist.querySelectorAll('[role="tab"]')] : [];
-  const panels = [...document.querySelectorAll('.demo-panel[role="tabpanel"]')];
-
-  function hydratePanelMedia(panel) {
+  /* 4. Reusable Accessible Tab Controller (Feature Explorer + Animated Demos) */
+  function hydrateDemoPanelMedia(panel) {
     const img = panel.querySelector('img[data-gif]');
     const btn = panel.querySelector('.demo-pause-btn');
     if (!img || img.dataset.hydrated) return;
@@ -85,77 +81,101 @@
     }
   }
 
-  function selectDemoTab(nextTab, { focus = false } = {}) {
-    if (!nextTab) return;
-    for (const tab of tabs) {
-      const selected = tab === nextTab;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    }
-    const targetId = nextTab.getAttribute('data-panel-id');
-    for (const panel of panels) {
-      const isMatch = panel.id === targetId;
-      if (isMatch) {
-        panel.hidden = false;
-        panel.tabIndex = 0;
-        hydratePanelMedia(panel);
-      } else {
-        panel.hidden = 'until-found';
-        panel.removeAttribute('tabindex');
+  function initTabs(tablistEl, panelSelector, { onSelect } = {}) {
+    const tabButtons = tablistEl ? [...tablistEl.querySelectorAll('[role="tab"]')] : [];
+    const tabPanels = [...document.querySelectorAll(panelSelector)];
+    if (!tabButtons.length || !tabPanels.length) return null;
+
+    const selectTab = (nextTab, { focus = false, scrollTab = true } = {}) => {
+      if (!nextTab) return;
+      for (const tab of tabButtons) {
+        const selected = tab === nextTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
       }
-    }
-    if (focus) {
-      nextTab.focus();
-      nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
-  }
+      const targetId = nextTab.getAttribute('data-panel-id');
+      let activePanel = null;
+      for (const panel of tabPanels) {
+        const isMatch = panel.id === targetId;
+        if (isMatch) {
+          panel.hidden = false;
+          panel.tabIndex = 0;
+          activePanel = panel;
+        } else {
+          panel.hidden = 'until-found';
+          panel.removeAttribute('tabindex');
+        }
+      }
+      if (activePanel && typeof onSelect === 'function') onSelect(activePanel, nextTab);
+      if (scrollTab) {
+        nextTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+      }
+      if (focus) nextTab.focus();
+    };
 
-  if (tabs.length && panels.length) {
-    // Hydrate initially active panel only so hidden GIFs don't compete with Hero LCP
-    const initialPanel = panels.find((p) => !p.hidden) || panels[0];
-    if (initialPanel) hydratePanelMedia(initialPanel);
+    const initialPanel = tabPanels.find((p) => !p.hidden) || tabPanels[0];
+    if (initialPanel && typeof onSelect === 'function') {
+      const initialTab = tabButtons.find((t) => t.getAttribute('data-panel-id') === initialPanel.id) || tabButtons[0];
+      onSelect(initialPanel, initialTab);
+    }
 
-    for (const tab of tabs) {
-      tab.addEventListener('click', () => selectDemoTab(tab));
+    for (const tab of tabButtons) {
+      tab.addEventListener('click', () => selectTab(tab));
       tab.addEventListener('keydown', (e) => {
-        const idx = tabs.indexOf(tab);
+        const idx = tabButtons.indexOf(tab);
         let nextIdx = -1;
-        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
         else if (e.key === 'Home') nextIdx = 0;
-        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        else if (e.key === 'End') nextIdx = tabButtons.length - 1;
         if (nextIdx >= 0) {
           e.preventDefault();
-          selectDemoTab(tabs[nextIdx], { focus: true });
+          selectTab(tabButtons[nextIdx], { focus: true });
         }
       });
     }
 
-    // Keep tabs synced if browser find-in-page reveals a hidden="until-found" panel
     document.addEventListener('beforematch', (e) => {
-      const matchedPanel = e.target.closest?.('.demo-panel[role="tabpanel"]');
+      const matchedPanel = e.target.closest?.(panelSelector);
       if (!matchedPanel) return;
-      const matchingTab = tabs.find((t) => t.getAttribute('data-panel-id') === matchedPanel.id);
-      if (matchingTab) selectDemoTab(matchingTab);
+      const matchingTab = tabButtons.find((t) => t.getAttribute('data-panel-id') === matchedPanel.id);
+      if (matchingTab) selectTab(matchingTab);
     });
 
-    // Pause / Play GIF toggle (NO aria-pressed when label text toggles, per WCAG guidance)
-    document.querySelectorAll('.demo-pause-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const panel = btn.closest('.demo-panel');
-        const img = panel?.querySelector('img[data-gif]');
-        if (!img) return;
-        const currentlyPlaying = img.dataset.playing === 'true';
-        const nextPlaying = !currentlyPlaying;
-        img.dataset.playing = String(nextPlaying);
-        img.src = nextPlaying ? img.dataset.gif : img.dataset.poster;
-        const labelEl = btn.querySelector('.pause-label');
-        if (labelEl) labelEl.textContent = nextPlaying ? 'Pausar' : 'Reproduzir';
-        btn.setAttribute('aria-label', nextPlaying ? 'Pausar animação' : 'Reproduzir animação');
-        btn.dataset.state = nextPlaying ? 'playing' : 'paused';
-      });
-    });
+    return { tabs: tabButtons, panels: tabPanels, selectTab };
   }
+
+  const featureTabsCtrl = initTabs(document.getElementById('featureTablist'), '.feature-panel[role="tabpanel"]');
+  initTabs(document.getElementById('demoTablist'), '.demo-panel[role="tabpanel"]', {
+    onSelect: (panel) => hydrateDemoPanelMedia(panel),
+  });
+
+  // Deep-link support for feature tabs (e.g. #featPanelPgn)
+  const initialHash = (window.location.hash || '').replace(/^#/, '');
+  if (featureTabsCtrl && initialHash && /^featPanel/.test(initialHash)) {
+    const matchTab = featureTabsCtrl.tabs.find((t) => t.getAttribute('data-panel-id') === initialHash);
+    if (matchTab) {
+      featureTabsCtrl.selectTab(matchTab, { scrollTab: true });
+      document.getElementById('funcionalidades')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  // Pause / Play GIF toggle (NO aria-pressed when label text toggles, per WCAG guidance)
+  document.querySelectorAll('.demo-pause-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = btn.closest('.demo-panel');
+      const img = panel?.querySelector('img[data-gif]');
+      if (!img) return;
+      const currentlyPlaying = img.dataset.playing === 'true';
+      const nextPlaying = !currentlyPlaying;
+      img.dataset.playing = String(nextPlaying);
+      img.src = nextPlaying ? img.dataset.gif : img.dataset.poster;
+      const labelEl = btn.querySelector('.pause-label');
+      if (labelEl) labelEl.textContent = nextPlaying ? 'Pausar' : 'Reproduzir';
+      btn.setAttribute('aria-label', nextPlaying ? 'Pausar animação' : 'Reproduzir animação');
+      btn.dataset.state = nextPlaying ? 'playing' : 'paused';
+    });
+  });
 
   /* 5. Global Lightbox <dialog> (Modern Web Guidance + Safari/Legacy Fallbacks) */
   const lightbox = document.getElementById('lightbox');

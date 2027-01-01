@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChessTranslate Desktop v2.3.0 — Livros de xadrez em PDF em 25 idiomas, EPUB 3 e Stockfish</title>
-  <meta name="description" content="Traduza livros de xadrez em PDF para 25 idiomas (com RTL), exporte em EPUB 3, leia diagramas com alta precisão (chessimg2pos v2 + Fenshot), siga lances com autocorreção OCR e novo visual Esmeralda Editorial.">
+  <title>ChessTranslate Desktop v3.0.0 — Estúdio de xadrez: PDF em 25 idiomas, cursos PGN e Playground IA</title>
+  <meta name="description" content="Traduza livros de xadrez em PDF para 25 idiomas (com EPUB 3), estude e traduza cursos PGN com variantes e setas, e pratique no Playground com Aula Guiada de Aberturas por IA, Stockfish 600–2800 Elo, Revisão de Partidas, Finais Syzygy e Puzzles com repetição espaçada.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://norival-lab.github.io/chesstranslate-releases/">
-  <meta property="og:title" content="ChessTranslate Desktop v2.3.0 — Livros de xadrez em PDF em 25 idiomas, EPUB 3 e Stockfish">
-  <meta property="og:description" content="Tradução visual para 25 idiomas, EPUB 3, leitura de diagramas com chessimg2pos v2 (MIT), recorte 1:1, autocorreção de lances e novo visual Esmeralda Editorial.">
+  <meta property="og:title" content="ChessTranslate Desktop v3.0.0 — PDF em 25 idiomas, cursos PGN e Playground IA">
+  <meta property="og:description" content="Livros em PDF, cursos PGN e treino ativo no mesmo estúdio desktop local: Aula Guiada de Aberturas, Revisão ancorada no Stockfish, Syzygy 7 peças e Puzzles SRS.">
   <meta property="og:image" content="https://norival-lab.github.io/chesstranslate-releases/assets/hero-workspace.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ChessTranslate Desktop v2.3.0 — Livros de xadrez em PDF em 25 idiomas, EPUB 3 e Stockfish">
-  <meta name="twitter:description" content="Tradução visual para 25 idiomas, EPUB 3, leitura de diagramas com chessimg2pos v2 (MIT), recorte 1:1, autocorreção de lances e novo visual Esmeralda Editorial.">
+  <meta name="twitter:title" content="ChessTranslate Desktop v3.0.0 — PDF em 25 idiomas, cursos PGN e Playground IA">
+  <meta name="twitter:description" content="Livros em PDF, cursos PGN e treino ativo no mesmo estúdio desktop local com cofre nativo de credenciais no Windows.">
   <meta name="twitter:image" content="https://norival-lab.github.io/chesstranslate-releases/assets/hero-workspace.png">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,21 +28,23 @@
   <!-- 1. Navbar Fixa Glassmorphism -->
   <header id="siteHeader" class="site-header">
     <div class="container nav-inner">
-      <a href="#topo" class="brand" aria-label="ChessTranslate Desktop — início">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#121a28"/>
-          <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#ecbf58" stroke-width="2.5" opacity="0.65"/>
-          <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
-        </svg>
-        <span class="brand-name">ChessTranslate</span>
-        <a href="#atualizacoes" class="version-pill" title="Ver histórico de atualizações">v2.3.0</a>
-      </a>
+      <div class="brand">
+        <a href="#topo" class="brand-home" aria-label="ChessTranslate Desktop — início">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#121a28"/>
+            <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#ecbf58" stroke-width="2.5" opacity="0.65"/>
+            <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
+          </svg>
+          <span class="brand-name">ChessTranslate</span>
+        </a>
+        <a href="#atualizacoes" class="version-pill" title="Ver histórico de atualizações">v3.0.0</a>
+      </div>
 
       <nav aria-label="Navegação principal">
         <ul class="nav-links">
+          <li><a href="#funcionalidades">Funcionalidades</a></li>
           <li><a href="#antes-depois">Antes e Depois</a></li>
-          <li><a href="#demonstracao">Demonstração</a></li>
-          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#demonstracao">Em Ação</a></li>
           <li><a href="#privacidade">Privacidade</a></li>
           <li><a href="#atualizacoes">Atualizações</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -50,9 +52,9 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe" class="btn btn-gold btn-sm">
+        <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe" class="btn btn-gold btn-sm">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Baixar v2.3.0</span>
+          <span>Baixar v3.0.0</span>
         </a>
         <button type="button" id="mobileMenuBtn" class="nav-menu-btn" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu de navegação">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -62,15 +64,15 @@
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Menu móvel" hidden>
       <ul>
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
         <li><a href="#antes-depois">Antes e Depois</a></li>
-        <li><a href="#demonstracao">Demonstração</a></li>
-        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#demonstracao">Em Ação</a></li>
         <li><a href="#privacidade">Privacidade</a></li>
         <li><a href="#atualizacoes">Atualizações</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe" class="btn btn-gold" style="width:100%;">
-        Baixar para Windows (v2.3.0)
+      <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe" class="btn btn-gold" style="width:100%;">
+        Baixar para Windows (v3.0.0)
       </a>
     </nav>
   </header>
@@ -82,28 +84,28 @@
         <div class="hero-content">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>ChessTranslate Desktop v2.3.0 · Windows 10/11</span>
+            <span>ChessTranslate Desktop · Windows 10/11</span>
           </div>
 
           <h1 class="hero-title">
-            Seus livros de xadrez em PDF, traduzidos para <em>25 idiomas</em> e exportáveis em EPUB 3.
+            Seu estúdio completo de xadrez: livros em PDF, cursos PGN e treino ativo.
           </h1>
 
           <p class="hero-subtitle">
-            Tradução visual fiel com colunas, diagramas e notação internacional — peças Cburnett, leitura 100% offline, Stockfish no PC, largura 100% fluida e chaves protegidas no cofre nativo do Windows.
+            Traduza PDFs para 25 idiomas com exportação EPUB 3, estude cursos PGN com variantes e setas, e pratique no Playground integrado com Aula Guiada de Aberturas por IA, partidas contra Stockfish, finais Syzygy e puzzles com repetição espaçada — tudo local no seu PC.
           </p>
 
           <div class="hero-ctas">
-            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe" class="btn btn-gold btn-lg">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe" class="btn btn-gold btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Baixar Instalador Windows (v2.3.0)</span>
+              <span>Baixar Instalador Windows (v3.0.0)</span>
             </a>
-            <a href="#atualizacoes" class="btn btn-ghost-border btn-lg">
-              <span>O que há de novo</span>
+            <a href="#funcionalidades" class="btn btn-ghost-border btn-lg">
+              <span>Explorar funcionalidades</span>
             </a>
           </div>
 
-          <p class="hero-meta">ChessTranslate-Setup-2.3.0.exe · 44,7 MB · Atualização automática integrada · Grátis (BYOK)</p>
+          <p class="hero-meta">ChessTranslate-Setup-3.0.0.exe · 45,0 MB · Atualização automática integrada · Grátis (BYOK)</p>
 
           <ul class="proof-pills" aria-label="Principais garantias">
             <li>
@@ -112,43 +114,30 @@
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>PDF · PGN · Playground</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               <span>8 idiomas na UI · 25 na tradução</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Gemini · DeepSeek · ChatGPT · Grok</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              <span>Fenshot Offline + Stockfish WASM</span>
+              <span>Gemini · DeepSeek · Adaption · ChatGPT · Grok</span>
             </li>
           </ul>
         </div>
 
         <figure class="hero-stage" style="margin-bottom:0;">
-          <div class="float-chip float-chip--1" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 15-2 5L9 9l11 4-5 2Z"/></svg>
-            <span>Lances clicáveis no texto</span>
-          </div>
-          <div class="float-chip float-chip--2" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
-            <span>Diagrama lido offline (Fenshot)</span>
-          </div>
-          <div class="float-chip float-chip--3" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <span>Stockfish WASM + Cloud Eval</span>
-          </div>
-
           <div class="window-frame">
             <div class="window-bar">
               <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="window-title">ChessTranslate Desktop — TAIMANOV-BIBLE-REVISED (2).pdf · Pág. 11</div>
+              <div class="window-title">ChessTranslate Desktop — TAIMANOV-BIBLE-REVISED.pdf · Pág. 11</div>
               <div class="window-controls">
                 <span class="window-badge">Local · Offline-Ready</span>
                 <button type="button" class="chrome-btn"
                   data-lightbox-src="./assets/hero-workspace.png"
-                  data-lightbox-title="ChessTranslate Desktop v2.3.0 — Estudo completo (Taimanov pág. 11)"
-                  data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro estilo Chess.com Neo com Stockfish à direita.">
+                  data-lightbox-title="ChessTranslate Desktop — Estudo completo de PDF com Stockfish"
+                  data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro Cburnett/Neo com Stockfish à direita.">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                   <span>Ampliar</span>
                 </button>
@@ -156,12 +145,12 @@
             </div>
             <button type="button" class="window-media"
               data-lightbox-src="./assets/hero-workspace.png"
-              data-lightbox-title="ChessTranslate Desktop v2.3.0 — Estudo completo (Taimanov pág. 11)"
-              data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro estilo Chess.com Neo com Stockfish à direita."
+              data-lightbox-title="ChessTranslate Desktop — Estudo completo de PDF com Stockfish"
+              data-lightbox-alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida em duas colunas à esquerda e o tabuleiro interativo com Stockfish à direita."
               aria-label="Ampliar captura principal do ChessTranslate Desktop">
               <img
                 src="./assets/hero-workspace.png"
-                alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida de livro de xadrez em duas colunas à esquerda e o painel do tabuleiro estilo Chess.com Neo com barra de avaliação e linhas do Stockfish à direita."
+                alt="Tela principal do ChessTranslate Desktop mostrando uma página traduzida de livro de xadrez em duas colunas à esquerda e o painel do tabuleiro com barra de avaliação e linhas do Stockfish à direita."
                 width="1320"
                 height="840"
                 fetchpriority="high"
@@ -169,20 +158,484 @@
             </button>
           </div>
           <figcaption class="hero-caption">
-            Captura real do app aberto com <em>The Sicilian Taimanov</em> (pág. 11) — lances traduzidos, diagramas recortados do PDF e tabuleiro Neo com Stockfish WASM ao vivo.
+            Captura real do app aberto com <em>The Sicilian Taimanov</em> (pág. 11) — lances traduzidos, diagramas recortados do PDF e tabuleiro sincronizado com Stockfish WASM.
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- 3. Antes vs. Depois (Interactive Comparison Slider) -->
-    <section id="antes-depois" class="section section-deep">
+    <!-- 3. Explorador de Funcionalidades em Abas (7 Abas com Prints Reais) -->
+    <section id="funcionalidades" class="section section-deep">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">Tudo em um só programa</div>
+          <h2 class="section-title">Explore cada área da ferramenta com capturas reais</h2>
+          <p class="section-lead">
+            Navegue pelas abas abaixo para conhecer o fluxo completo — da tradução de livros em PDF e cursos PGN até o treino ativo de aberturas, partidas, finais e puzzles.
+          </p>
+        </div>
+
+        <div class="feature-explorer" data-reveal>
+          <div class="feature-tabs-wrap">
+            <div id="featureTablist" class="feature-tablist" role="tablist" aria-label="Funcionalidades do ChessTranslate Desktop">
+              <button type="button" id="featTabPdf" class="feature-tab" role="tab" aria-selected="true" data-panel-id="featPanelPdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <span>Livros em PDF</span>
+              </button>
+              <button type="button" id="featTabPgn" class="feature-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="featPanelPgn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span>Cursos em PGN</span>
+              </button>
+              <button type="button" id="featTabOpenings" class="feature-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="featPanelOpenings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Aberturas &amp; Aula IA</span>
+              </button>
+              <button type="button" id="featTabPlay" class="feature-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="featPanelPlay">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Jogar &amp; Revisão</span>
+              </button>
+              <button type="button" id="featTabEndgames" class="feature-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="featPanelEndgames">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+                <span>Finais (Syzygy)</span>
+              </button>
+              <button type="button" id="featTabPuzzles" class="feature-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="featPanelPuzzles">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                <span>Puzzles (SRS)</span>
+              </button>
+              <button type="button" id="featTabLibrary" class="feature-tab" role="tab" aria-selected="false" tabindex="-1" data-panel-id="featPanelLibrary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Biblioteca &amp; APIs</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="feature-panels">
+            <!-- Tab 1: Livros em PDF -->
+            <div id="featPanelPdf" class="feature-panel" role="tabpanel" aria-labelledby="featTabPdf" tabindex="0">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Leitor PDF · Tradução Visual + Tabuleiro</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/hero-workspace.png"
+                          data-lightbox-title="Livros em PDF — Tradução visual fiel e estudo sincronizado"
+                          data-lightbox-alt="Página traduzida em duas colunas de um livro de xadrez em PDF ao lado do tabuleiro interativo com Stockfish.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/hero-workspace.png"
+                      data-lightbox-title="Livros em PDF — Tradução visual fiel e estudo sincronizado"
+                      data-lightbox-alt="Página traduzida em duas colunas de um livro de xadrez em PDF ao lado do tabuleiro interativo com Stockfish."
+                      aria-label="Ampliar tela de Livros em PDF">
+                      <img class="feature-stage-img" src="./assets/hero-workspace.png" alt="Tela de leitura de livro PDF traduzido em duas colunas com tabuleiro e Stockfish" width="1320" height="840" loading="lazy">
+                    </button>
+                  </div>
+
+                  <div class="feature-subthumbs" aria-label="Outras telas de Livros em PDF">
+                    <button type="button" class="subthumb"
+                      data-lightbox-src="./assets/move-states-v230.png"
+                      data-lightbox-title="Marcação Esmeralda Editorial dos lances"
+                      data-lightbox-alt="Os 4 estados visuais de lance: Normal, Ativo, Autocorrigido e Revisar nos temas Papel e Escuro.">
+                      <img src="./assets/move-states-v230.png" alt="Guia visual dos estados de lance: Normal, Ativo, Autocorrigido e Revisar" loading="lazy">
+                      <span>Estados de lance</span>
+                    </button>
+                    <button type="button" class="subthumb"
+                      data-lightbox-src="./assets/bento-move-edit.png"
+                      data-lightbox-title="Correção rápida de lances com botão direito"
+                      data-lightbox-alt="Menu flutuante de edição rápida de lance com troca de peça em um clique.">
+                      <img src="./assets/bento-move-edit.png" alt="Menu de correção rápida de lance com botão direito" loading="lazy">
+                      <span>Edição com botão direito</span>
+                    </button>
+                    <button type="button" class="subthumb"
+                      data-lightbox-src="./assets/bento-manual-crop.png"
+                      data-lightbox-title="Recorte manual offline de diagramas no PDF"
+                      data-lightbox-alt="Recorte manual de um diagrama diretamente na página em inglês para reconhecimento offline.">
+                      <img src="./assets/bento-manual-crop.png" alt="Recorte manual de diagrama direto no PDF original" loading="lazy">
+                      <span>Recorte manual offline</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 1 · Leitura &amp; Tradução</div>
+                  <h3>Livros em PDF reconstruídos para estudar sem esforço</h3>
+                  <p>O app lê visualmente cada página (inclusive escaneadas, russas e antigas com figurinhas), preserva colunas e diagramas originais em alta resolução e exporta seus livros traduzidos em EPUB 3.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>25 idiomas de saída</strong> com suporte a cirílico, escrita RTL e notação descritiva inglesa.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Lances clicáveis com autocorreção OCR</strong> e visual Esmeralda Editorial (Normal, Ativo, Autocorrigido e Revisar).</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Diagramas 100% offline</strong> com chessimg2pos v2 (MIT) e Fenshot, mais recorte manual 1:1 e comparação Lido/Original.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Exportação em EPUB 3</strong> com capa personalizável, temas Papel/Sépia/Escuro e largura fluida até 100%.</span>
+                    </li>
+                  </ul>
+                  <p class="feature-note">Clique em qualquer imagem ao lado para ampliar em tela cheia.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Cursos em PGN -->
+            <div id="featPanelPgn" class="feature-panel" role="tabpanel" aria-labelledby="featTabPgn" hidden="until-found">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Leitor PGN · Variantes, Setas &amp; Busca por Posição</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/feature-pgn-study.png"
+                          data-lightbox-title="Cursos em PGN — Texto fluido, setas coloridas e busca por posição offline"
+                          data-lightbox-alt="Leitor de cursos PGN do ChessTranslate exibindo variantes com figurinhas SVG, setas no tabuleiro e resultados da busca por posição.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/feature-pgn-study.png"
+                      data-lightbox-title="Cursos em PGN — Texto fluido, setas coloridas e busca por posição offline"
+                      data-lightbox-alt="Leitor de cursos PGN exibindo variantes com figurinhas SVG, setas no tabuleiro e busca por posição."
+                      aria-label="Ampliar tela de Cursos em PGN">
+                      <img class="feature-stage-img" src="./assets/feature-pgn-study.png" alt="Tela de estudo de curso PGN com texto formatado, figurinhas SVG, setas no tabuleiro e busca por posição" width="1280" height="800" loading="lazy">
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 2 · Repertórios PGN</div>
+                  <h3>Cursos em PGN organizados como um livro interativo</h3>
+                  <p>Abra arquivos PGN de qualquer tamanho (Modern Chess, Chessable e bases pessoais) com leitura limpa, tradução controlada capítulo por capítulo e busca rápida dentro de todo o curso.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Texto fluido com variantes aninhadas</strong>, títulos claros, introduções completas e texto justificado confortável.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Figurinhas SVG, setas coloridas</strong> e destaque automático das casas mencionadas ao passar o mouse no comentário.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Busca por posição 100% offline</strong>: clique na lupa no tabuleiro e encontre todos os capítulos com aquela posição.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Tradução capítulo a capítulo</strong> sob demanda (com cache), além de favoritos, status de revisão e notas pessoais.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Aberturas & Aula IA -->
+            <div id="featPanelOpenings" class="feature-panel" role="tabpanel" aria-labelledby="featTabOpenings" hidden="until-found">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Playground · Aberturas &amp; Aula Guiada (IA)</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/feature-playground-openings.png"
+                          data-lightbox-title="Aberturas — Aula Guiada pela IA com plano passo a passo e resumo completo"
+                          data-lightbox-alt="Painel de Aberturas do Playground mostrando o modo Aprender com Caro-Kann do Avanço, explicação por lance, resumo completo e seta esmeralda no tabuleiro.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/feature-playground-openings.png"
+                      data-lightbox-title="Aberturas — Aula Guiada pela IA com plano passo a passo e resumo completo"
+                      data-lightbox-alt="Painel de Aberturas do Playground mostrando o modo Aprender com a Defesa Caro-Kann."
+                      aria-label="Ampliar tela de Aberturas e Aula IA">
+                      <img class="feature-stage-img" src="./assets/feature-playground-openings.png" alt="Playground em modo Aprender na Defesa Caro-Kann do Avanço com explicação de professor por lance e seta no tabuleiro" width="1280" height="720" loading="lazy">
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 3 · Playground — Aberturas</div>
+                  <h3>Entenda o porquê de cada lance antes de treinar de memória</h3>
+                  <p>Em vez de apenas decorar jogadas no escuro, escolha família, variação, lado e profundidade: a IA atua como professor pessoal e depois reseta o tabuleiro para você praticar sozinho.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Modo Aprender (Aula Guiada):</strong> explica o plano geral, o ponto de atenção e a função de cada lance, com resumo completo agrupado no final.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Modo Treinar de memória:</strong> sem setas e sem cola (3 tentativas), dando apenas dicas do objetivo estratégico antes de revelar o lance.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>51 variações em 13 famílias</strong> + Base Lichess (Masters e amadores) com transição automática para o Stockfish local.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Meus PGNs:</strong> importe qualquer curso em PGN e treine todas as variantes do seu próprio repertório.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Jogar & Revisão -->
+            <div id="featPanelPlay" class="feature-panel" role="tabpanel" aria-labelledby="featTabPlay" hidden="until-found">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Playground · Jogar vs Stockfish &amp; Revisão da Partida</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/feature-playground-review.png"
+                          data-lightbox-title="Revisão da Partida — Gráfico clicável, 8 classificações e explicação ancorada no Stockfish"
+                          data-lightbox-alt="Tela de Revisão da Partida do ChessTranslate com gráfico de avaliação, selos SVG de lances, setas comparativas e explicação estruturada da IA.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/feature-playground-review.png"
+                      data-lightbox-title="Revisão da Partida — Gráfico clicável, 8 classificações e explicação ancorada no Stockfish"
+                      data-lightbox-alt="Tela de Revisão da Partida do ChessTranslate com gráfico de avaliação, badges SVG e explicação da IA."
+                      aria-label="Ampliar tela de Jogar e Revisão da Partida">
+                      <img class="feature-stage-img" src="./assets/feature-playground-review.png" alt="Revisão da Partida com gráfico de avaliação, badges SVG de classificação e explicação ancorada no Stockfish" width="1280" height="720" loading="lazy">
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 4 · Playground — Partidas &amp; Análise</div>
+                  <h3>Jogue contra a IA e receba explicações sem alucinação</h3>
+                  <p>Pratique a partir da posição inicial, de qualquer abertura ou de uma posição FEN. Ao terminar, analise cada lance com o Stockfish local e entenda exatamente o que melhorar.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Stockfish calibrado de 600 a 2800 Elo</strong>, escolha de cor, abertura inicial e banner centralizado de fim de partida.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Revisão completa:</strong> gráfico de avaliação clicável e 8 classificações icônicas em SVG (Brilhante, Grande, Bom, Livro, Imprecisão, Erro, Blunder).</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Planilha vertical em 2 colunas</strong> (Brancas | Pretas) com navegação rápida pelas setas ← / → do teclado.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Explicação em 4 pontos</strong> ancorada nos dados reais do Stockfish: por que foi erro, ameaça inimiga, melhor lance e ideia-chave.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 5: Finais (Syzygy) -->
+            <div id="featPanelEndgames" class="feature-panel" role="tabpanel" aria-labelledby="featTabEndgames" hidden="until-found">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Playground · Treino de Finais (Syzygy 7 peças)</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/feature-playground-endgames.png"
+                          data-lightbox-title="Treino de Finais — Syzygy 7 peças com respostas ocultas e planos didáticos"
+                          data-lightbox-alt="Tela de Finais do Playground exibindo a Posição de Lucena com avaliação Syzygy DTZ e respostas ocultas para treino.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/feature-playground-endgames.png"
+                      data-lightbox-title="Treino de Finais — Syzygy 7 peças com respostas ocultas e planos didáticos"
+                      data-lightbox-alt="Tela de Finais exibindo a Posição de Lucena com respostas ocultas e avaliação Syzygy."
+                      aria-label="Ampliar tela de Finais Syzygy">
+                      <img class="feature-stage-img" src="./assets/feature-playground-endgames.png" alt="Treino de Finais com a Posição de Lucena, respostas Syzygy ocultas e contador de tentativas" width="1280" height="720" loading="lazy">
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 5 · Playground — Finais</div>
+                  <h3>Domine finais clássicos com precisão matemática Syzygy</h3>
+                  <p>Treine posições essenciais com avaliação exata de Tablebase (até 7 peças) e planos claros explicando a técnica antes de revelar qualquer resposta.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>18 finais clássicos curados</strong> (Lucena, Philidor, Vancura, oposição, triangulação, bispo de cor errada e mais) + FEN personalizado.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Verificação exata Syzygy (DTZ/DTM)</strong> via Lichess com fallback automático offline para o Stockfish local.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Sem spoilers:</strong> respostas ocultas por padrão, 3 tentativas por posição e dica visual com seta completa no tabuleiro.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Planos didáticos detalhados</strong> no idioma da interface explicando a ideia prática de vitória ou empate.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 6: Puzzles (SRS) -->
+            <div id="featPanelPuzzles" class="feature-panel" role="tabpanel" aria-labelledby="featTabPuzzles" hidden="until-found">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Playground · Meus Puzzles (Repetição Espaçada) &amp; Diário</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/feature-playground-puzzles.png"
+                          data-lightbox-title="Meus Puzzles — Repetição espaçada Leitner e Puzzle do Dia do Lichess"
+                          data-lightbox-alt="Tela de Puzzles do Playground mostrando filtros Para hoje, Todos e Dominados com selo de origem e caixa de repetição espaçada.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/feature-playground-puzzles.png"
+                      data-lightbox-title="Meus Puzzles — Repetição espaçada Leitner e Puzzle do Dia do Lichess"
+                      data-lightbox-alt="Tela de Puzzles mostrando fila de revisão espaçada e selo de origem do erro."
+                      aria-label="Ampliar tela de Puzzles com repetição espaçada">
+                      <img class="feature-stage-img" src="./assets/feature-playground-puzzles.png" alt="Meus Puzzles com filtros de repetição espaçada Leitner (Para hoje, Todos, Dominados) e selo de contexto" width="1280" height="720" loading="lazy">
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 6 · Playground — Tática &amp; Memória</div>
+                  <h3>Seus próprios erros viram puzzles agendados para revisão</h3>
+                  <p>Chega de fazer exercícios infinitos sem foco: o ChessTranslate guarda exatamente onde você errou e agenda cada posição no momento certo para fixar de verdade.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Salvamento automático:</strong> erros em partidas contra a IA e em treinos de abertura entram na fila com badge de origem e contexto.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Repetição espaçada (Leitner):</strong> acertos limpos avançam os intervalos (hoje → 1d → 3d → 7d → 14d → 30d); erros voltam para revisão imediata.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Filtros claros:</strong> alterne entre <em>Para hoje</em>, <em>Todos</em> e <em>Dominados</em> com tela de conclusão ao zerar a meta diária.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Puzzle do Dia do Lichess</strong> integrado na aba ao lado para aquecimento rápido.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 7: Biblioteca & APIs -->
+            <div id="featPanelLibrary" class="feature-panel" role="tabpanel" aria-labelledby="featTabLibrary" hidden="until-found">
+              <div class="feature-panel-inner">
+                <div class="feature-media-col">
+                  <div class="window-frame">
+                    <div class="window-bar">
+                      <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="window-title">Configurações · Cofre Multi-API &amp; Roteamento PDF/PGN</div>
+                      <div class="window-controls">
+                        <button type="button" class="chrome-btn"
+                          data-lightbox-src="./assets/feature-settings-apis.png"
+                          data-lightbox-title="Cofre Multi-API — Várias chaves por provedor com roteamento PDF vs PGN"
+                          data-lightbox-alt="Aba APIs nas Configurações do ChessTranslate exibindo perfis Gemini e Adaption Labs com roteamento independente e chaves mascaradas.">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                          <span>Ampliar</span>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="window-media"
+                      data-lightbox-src="./assets/feature-settings-apis.png"
+                      data-lightbox-title="Cofre Multi-API — Várias chaves por provedor com roteamento PDF vs PGN"
+                      data-lightbox-alt="Aba APIs nas Configurações exibindo perfis Gemini e Adaption Labs com chaves mascaradas e roteamento independente."
+                      aria-label="Ampliar tela de Configurações de APIs">
+                      <img class="feature-stage-img" src="./assets/feature-settings-apis.png" alt="Configurações de APIs mostrando múltiplos perfis, modelos carregados automaticamente e roteamento separado para PDF e PGN" width="1280" height="800" loading="lazy">
+                    </button>
+                  </div>
+
+                  <div class="feature-subthumbs" aria-label="Outras telas de Biblioteca e Segurança">
+                    <button type="button" class="subthumb"
+                      data-lightbox-src="./assets/feature-home-library.png"
+                      data-lightbox-title="Biblioteca Home — PDFs e PGNs organizados com gestão de cache"
+                      data-lightbox-alt="Tela inicial do ChessTranslate exibindo cartões separados para livros PDF e cursos PGN com barra de progresso e exclusão individual.">
+                      <img src="./assets/feature-home-library.png" alt="Tela inicial com biblioteca de PDFs e PGNs organizados e filtro rápido" loading="lazy">
+                      <span>Biblioteca Home (PDF + PGN)</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="feature-copy">
+                  <div class="feature-kicker">Módulo 7 · Organização &amp; Segurança</div>
+                  <h3>Biblioteca limpa, múltiplas chaves e proteção real no Windows</h3>
+                  <p>Organize sua coleção de PDFs e PGNs em uma tela inicial silenciosa e controle exatamente qual provedor de IA (e qual chave) cuida de livros em PDF ou de texto em PGN e Playground.</p>
+                  <ul class="feature-list">
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Home limpa PDF + PGN:</strong> filtro instantâneo, progresso em cache e remoção individual ou geral de cache direto no cartão.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Múltiplas chaves por provedor:</strong> cadastre Gemini, DeepSeek, Adaption Labs, ChatGPT e Grok com fallback automático transparente.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Roteamento independente:</strong> use modelos de visão para PDFs e modelos econômicos de texto para PGN e Playground.</span>
+                    </li>
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      <span><strong>Cofre nativo do Windows:</strong> chaves salvas no Gerenciador de Credenciais (DPAPI) — zero texto puro no <span class="mono">settings.json</span>.</span>
+                    </li>
+                  </ul>
+                  <p class="feature-note">O idioma da interface (8 opções) e da IA do Playground é totalmente separado do idioma de tradução dos livros (25 opções).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Antes vs. Depois (Interactive Comparison Slider) -->
+    <section id="antes-depois" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">Reconstrução Editorial</div>
-          <h2 class="section-title">Não é texto colado por cima. É a página <em>remontada para estudar</em>.</h2>
+          <h2 class="section-title">Não é texto colado por cima. É a página remontada para estudar.</h2>
           <p class="section-lead">
-            Em vez de depender de OCR quebrado, o ChessTranslate lê visualmente cada página, traduz a prosa para português natural, preserva lances e figurinhas intactos e recorta os diagramas originais em alta resolução.
+            Em vez de depender de OCR quebrado, o ChessTranslate lê visualmente cada página, traduz a prosa de forma natural, preserva lances e figurinhas intactos e recorta os diagramas originais em alta resolução.
           </p>
         </div>
 
@@ -255,19 +708,19 @@
       </div>
     </section>
 
-    <!-- 4. Demonstrações em Ação (Tabs + 3 Real GIFs) -->
-    <section id="demonstracao" class="section">
+    <!-- 5. Demonstrações em Ação (Tabs + 3 Real GIFs) -->
+    <section id="demonstracao" class="section section-deep">
       <div class="container">
         <div class="section-head" data-reveal>
-          <div class="eyebrow">Veja na Prática</div>
-          <h2 class="section-title">Do texto do livro à <em>análise profunda</em> em um clique.</h2>
+          <div class="eyebrow">Veja em Movimento</div>
+          <h2 class="section-title">Do texto do livro à análise profunda em um clique.</h2>
           <p class="section-lead">
             Três cenas reais gravadas no ChessTranslate Desktop com o PDF original da Siciliana Taimanov — sem cortes nem simulações.
           </p>
         </div>
 
         <div class="demo-tabs-wrap" data-reveal>
-          <div id="demoTablist" class="demo-tablist" role="tablist" aria-label="Demonstrações em vídeo animado">
+          <div id="demoTablist" class="demo-tablist" role="tablist" aria-label="Demonstrações animadas">
             <button type="button" id="demoTab1" class="demo-tab" role="tab" aria-selected="true" data-panel-id="demoPanel1">
               1. Lances clicáveis &amp; Stockfish
             </button>
@@ -287,7 +740,7 @@
               <div class="window-frame">
                 <div class="window-bar">
                   <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="window-title">Lances clicáveis + Tabuleiro Neo + Stockfish</div>
+                  <div class="window-title">Lances clicáveis + Tabuleiro + Stockfish</div>
                   <div class="window-controls">
                     <button type="button" class="chrome-btn demo-pause-btn" data-state="playing" aria-label="Pausar animação">
                       <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
@@ -296,8 +749,8 @@
                     </button>
                     <button type="button" class="chrome-btn"
                       data-lightbox-src="./assets/demo-clickable-moves-stockfish.gif"
-                      data-lightbox-title="Lances clicáveis + Tabuleiro Chess.com Neo + Stockfish ao vivo"
-                      data-lightbox-alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov, movendo as peças no tabuleiro Neo e atualizando o Stockfish.">
+                      data-lightbox-title="Lances clicáveis + Tabuleiro + Stockfish ao vivo"
+                      data-lightbox-alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov, movendo as peças no tabuleiro e atualizando o Stockfish.">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                       <span>Ampliar</span>
                     </button>
@@ -305,7 +758,7 @@
                 </div>
                 <button type="button" class="window-media"
                   data-lightbox-src="./assets/demo-clickable-moves-stockfish.gif"
-                  data-lightbox-title="Lances clicáveis + Tabuleiro Chess.com Neo + Stockfish ao vivo"
+                  data-lightbox-title="Lances clicáveis + Tabuleiro + Stockfish ao vivo"
                   data-lightbox-alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov."
                   aria-label="Ampliar animação de lances clicáveis e Stockfish">
                   <img
@@ -313,7 +766,7 @@
                     src="./assets/demo-clickable-moves-stockfish-poster.png"
                     data-gif="./assets/demo-clickable-moves-stockfish.gif"
                     data-poster="./assets/demo-clickable-moves-stockfish-poster.png"
-                    alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov, movendo as peças no tabuleiro estilo Chess.com Neo e atualizando ao vivo a barra de avaliação e as variantes do Stockfish."
+                    alt="Animação demonstrando o clique em lances traduzidos na página 11 do livro da Siciliana Taimanov, movendo as peças no tabuleiro e atualizando ao vivo o Stockfish."
                     width="1040"
                     height="660"
                     loading="lazy">
@@ -323,11 +776,11 @@
               <div class="demo-copy">
                 <div class="demo-step-label">Cena 01 · Estudo Sincronizado</div>
                 <h3>Clique em qualquer lance do livro e acompanhe no tabuleiro</h3>
-                <p>Cada lance traduzido vira um botão vivo na árvore de variantes. Ao clicar em uma linha da página 11 do Taimanov, o tabuleiro estilo Chess.com (peças Neo) acompanha a posição, atualiza a barra de avaliação e calcula respostas com Stockfish WASM em tempo real.</p>
+                <p>Cada lance traduzido vira um botão vivo na árvore de variantes. O tabuleiro acompanha a posição, atualiza a barra de avaliação e calcula respostas com Stockfish WASM em tempo real.</p>
                 <ul class="demo-highlights">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Árvore de variantes com destaque dourado</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Árvore de variantes com destaque esmeralda</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Navegação rápida pelas setas ← / →</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modo Exploração Livre + retorno em 1 clique</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exploração livre com retorno em 1 clique</span></li>
                 </ul>
                 <div class="demo-hint">Dica: clique em qualquer GIF para abrir em tela cheia.</div>
               </div>
@@ -366,7 +819,7 @@
                     src="./assets/demo-reader-modes-themes-poster.png"
                     data-gif="./assets/demo-reader-modes-themes.gif"
                     data-poster="./assets/demo-reader-modes-themes-poster.png"
-                    alt="Animação alternando os modos de exibição Traduzida, Lado a Lado e Original, mudando o tema da página entre Papel, Sépia e Escuro e trocando a notação entre figurinhas SVG e letras internacionais."
+                    alt="Animação alternando os modos de exibição Traduzida, Lado a Lado e Original, mudando o tema da página entre Papel, Sépia e Escuro."
                     width="1040"
                     height="660"
                     loading="lazy"
@@ -377,10 +830,10 @@
               <div class="demo-copy">
                 <div class="demo-step-label">Cena 02 · Conforto Visual</div>
                 <h3>Leia do seu jeito: Traduzida, Lado a Lado ou PDF Original</h3>
-                <p>Alterne em um clique entre a página traduzida, a conferência lado a lado com o PDF original ou a visualização pura do livro. Ajuste o papel entre claro, sépia e escuro, escolha a largura da coluna e alterne entre figurinhas SVG ou letras internacionais.</p>
+                <p>Alterne em um clique entre a página traduzida, a conferência lado a lado com o PDF original ou a visualização pura do livro. Ajuste o papel, a fonte e a largura até 100% do monitor.</p>
                 <ul class="demo-highlights">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Temas Papel, Sépia e Escuro no menu rápido Aa</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>4 larguras de página + controle fino de fonte</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Temas Papel, Sépia e Escuro no menu Aa</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Largura fluida até 100% + slider livre (45%–100%)</span></li>
                   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Figurinhas SVG ↔ Letras (K, Q, R, B, N)</span></li>
                 </ul>
                 <div class="demo-hint">A troca de página entre Original e Traduzida permanece sincronizada.</div>
@@ -420,7 +873,7 @@
                     src="./assets/demo-fenshot-editor-arrows-poster.png"
                     data-gif="./assets/demo-fenshot-editor-arrows.gif"
                     data-poster="./assets/demo-fenshot-editor-arrows-poster.png"
-                    alt="Animação clicando no botão de cavalo de um diagrama para reconhecê-lo offline com Fenshot, invertendo a cor de uma peça com clique direito no editor de posição, alternando a vez de jogar e desenhando setas táticas no tabuleiro."
+                    alt="Animação clicando no botão de cavalo de um diagrama para reconhecê-lo offline com Fenshot, abrindo o editor de posição e desenhando setas táticas."
                     width="1040"
                     height="660"
                     loading="lazy"
@@ -430,12 +883,12 @@
 
               <div class="demo-copy">
                 <div class="demo-step-label">Cena 03 · 100% Offline</div>
-                <h3>Reconhecimento offline com Fenshot e editor completo de posição</h3>
-                <p>Clique no ícone do cavalo em qualquer diagrama para carregar a posição localmente via ONNX/WASM — sem gastar sua cota de IA. Precisa ajustar algo? Abra o Editor para inverter a cor de uma peça com o botão direito, trocar a vez ou desenhar setas táticas no tabuleiro.</p>
+                <h3>Reconhecimento offline de diagramas e editor completo</h3>
+                <p>Clique no ícone do cavalo em qualquer diagrama para carregar a posição localmente via ONNX/WASM — sem gastar cota de IA. Ajuste peças ou desenhe setas com botão direito direto no tabuleiro.</p>
                 <ul class="demo-highlights">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fenshot rodando em Web Worker (sem travar a UI)</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Clique direito inverte cor; Shift+direito apaga</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setas táticas e destaque de casas com botão direito</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Fenshot + chessimg2pos v2 em Web Worker</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Comparação Lido/Original (Alt+O) no Editor</span></li>
+                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setas e marcação de casas com botão direito</span></li>
                 </ul>
                 <div class="demo-hint">Zero cota de API consumida para ler diagramas.</div>
               </div>
@@ -445,219 +898,29 @@
       </div>
     </section>
 
-    <!-- 5. Bento Grid de Funcionalidades (12 Colunas) -->
-    <section id="recursos" class="section section-deep">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="eyebrow">Projetado para Enxadristas</div>
-          <h2 class="section-title">Cada detalhe resolve uma <em>dor real</em> de quem estuda por livros.</h2>
-          <p class="section-lead">
-            Sem recursos de enfeite: ferramentas precisas para traduzir sem erros de lance, calcular sem spoilers e rodar leve em qualquer PC Windows.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Card 1 (7 col.) -->
-          <article class="bento-card bento-card--wide" data-reveal>
-            <div>
-              <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              </div>
-              <h3>Auditoria anti-alucinação &amp; edição com botão direito</h3>
-              <p>Livros antigos com figurinhas enganam modelos comuns. A auditoria rigorosa faz uma segunda conferência visual em recortes ampliados, protegendo desambiguações (<span class="mono">N1e2</span>, <span class="mono">Rbe1!</span>) e roques longos (<span class="mono">O-O-O</span>). Lances ilegais ganham alerta visual — e um clique direito abre a correção instantânea com sugestões legais.</p>
-            </div>
-            <button type="button" class="bento-thumb"
-              data-lightbox-src="./assets/bento-move-edit.png"
-              data-lightbox-title="Correção instantânea de lances com o botão direito"
-              data-lightbox-alt="Menu flutuante de edição rápida de lance no ChessTranslate exibindo ícones de peças e campo de texto."
-              aria-label="Ampliar prévia do popover de correção de lance">
-              <img src="./assets/bento-move-edit.png" alt="Menu flutuante de edição rápida de lance no ChessTranslate exibindo ícones para trocar a peça em um clique e campo de edição manual." width="1040" height="660" loading="lazy">
-            </button>
-            <span class="bento-tag">2ª conferência visual · Clique direito para corrigir</span>
-          </article>
-
-          <!-- Card 2 (5 col.) -->
-          <article class="bento-card bento-card--side" data-reveal style="--reveal-delay: 60ms;">
-            <div>
-              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
-              </div>
-              <h3>Estude em inglês, 100% offline</h3>
-              <p>Já lê bem em inglês e quer só a mesa de estudo? Abra o livro no modo Original sem configurar nenhuma chave de API, selecione qualquer diagrama com o recorte manual e jogue com Fenshot + Stockfish.</p>
-            </div>
-            <button type="button" class="bento-thumb"
-              data-lightbox-src="./assets/bento-manual-crop.png"
-              data-lightbox-title="Recorte manual de diagrama direto no PDF em inglês (100% offline)"
-              data-lightbox-alt="Ferramenta de recorte manual selecionando um diagrama na página original em inglês para reconhecimento offline."
-              aria-label="Ampliar prévia do recorte manual de diagrama">
-              <img src="./assets/bento-manual-crop.png" alt="Ferramenta de recorte manual selecionando um diagrama diretamente na página original em inglês para reconhecimento offline no tabuleiro." width="1040" height="660" loading="lazy">
-            </button>
-            <span class="bento-tag">Recorte manual no PDF · Zero API</span>
-          </article>
-
-          <!-- Card 3 (5 col.) -->
-          <article class="bento-card bento-card--side" data-reveal>
-            <div>
-              <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
-              </div>
-              <h3>Multi-provedor BYOK com fallback automático</h3>
-              <p>Comece com sua chave gratuita do Google Gemini (<span class="mono">gemini-3.5-flash-lite</span>), use o econômico <strong>DeepSeek (<span class="mono">deepseek-flash</span>)</strong> ou conecte ChatGPT (OpenAI) e Grok (xAI). Na nova aba dedicada <strong>APIs</strong>, cadastre até 2 fallbacks: se bater limite (429), falta de saldo (402) ou erro (503), o app troca sozinho e segue traduzindo.</p>
-            </div>
-            <button type="button" class="bento-thumb"
-              data-lightbox-src="./assets/bento-providers-settings.png"
-              data-lightbox-title="Nova aba APIs — Gemini, DeepSeek, ChatGPT e Grok com fallback automático"
-              data-lightbox-alt="Janela de configurações na aba APIs mostrando seleção do provedor principal Gemini e fallback ativo com DeepSeek (deepseek-flash)."
-              aria-label="Ampliar prévia das configurações de provedores">
-              <img src="./assets/bento-providers-settings.png" alt="Janela de configurações do ChessTranslate na aba APIs mostrando o provedor principal Gemini e o slot de fallback ativo com DeepSeek (deepseek-flash)." width="1040" height="660" loading="lazy">
-            </button>
-            <span class="bento-tag">Gemini · DeepSeek · ChatGPT · Grok · Fallback 2º e 3º</span>
-          </article>
-
-          <!-- Card 4 (7 col.) -->
-          <article class="bento-card bento-card--wide" data-reveal style="--reveal-delay: 60ms;">
-            <div>
-              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              </div>
-              <h3>Stockfish WASM, Lichess Cloud Eval, Syzygy e Modo Sem Spoiler</h3>
-              <p>Calcule offline com Stockfish WASM ou acelere com Lichess Cloud Eval e Tablebase Syzygy em finais com até 7 peças. Ative o <strong>Modo Sem Spoiler</strong> para iniciar a engine pausada em cada diagrama e treinar seu cálculo antes de revelar a avaliação.</p>
-            </div>
-            <div class="metric-row">
-              <div class="metric-pill">
-                <strong>MultiPV 1–3</strong>
-                <span>Até 3 melhores linhas simultâneas</span>
-              </div>
-              <div class="metric-pill">
-                <strong>Depth 12–24</strong>
-                <span>Controle total de profundidade</span>
-              </div>
-              <div class="metric-pill">
-                <strong>Syzygy ≤ 7 peças</strong>
-                <span>Consulta exata em finais no Lichess</span>
-              </div>
-              <div class="metric-pill">
-                <strong>Sem Spoiler</strong>
-                <span>Engine pausada ao abrir diagramas</span>
-              </div>
-            </div>
-            <span class="bento-tag">Stockfish local + Lichess online opcional</span>
-          </article>
-
-          <!-- Card 5 (6 col.) -->
-          <article class="bento-card bento-card--half" data-reveal>
-            <div>
-              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              </div>
-              <h3>Modo Leve para notebooks modestos</h3>
-              <p>Estudando em um notebook com pouca RAM ou processador básico? O Modo Leve enxuga o cache em memória, evita varreduras automáticas ao folhear e ajusta o Stockfish para profundidade 12 / 1 linha — sem Electron pesado.</p>
-            </div>
-            <div class="bento-benchmark">
-              <div>
-                <strong>0,17 ms</strong>
-                <span>listagem de 200 págs. em cache</span>
-              </div>
-              <div>
-                <strong>Web Worker</strong>
-                <span>Fenshot fora da thread principal</span>
-              </div>
-            </div>
-            <span class="bento-tag">Otimizado para baixa RAM e CPU</span>
-          </article>
-
-          <!-- Card 6 (6 col.) -->
-          <article class="bento-card bento-card--half" data-reveal style="--reveal-delay: 60ms;">
-            <div>
-              <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-              </div>
-              <h3>Atualização automática &amp; modal de Novidades</h3>
-              <p>Sem Node.js, Python ou extensões para configurar: janela nativa sobre o Edge/Chrome já instalado no Windows. Quando sai versão nova no GitHub Releases, o app valida o hash <strong>SHA-256</strong>, atualiza em 1 clique e exibe um resumo claro das novidades e correções.</p>
-            </div>
-            <div class="bento-benchmark">
-              <div>
-                <strong>44,6 MB</strong>
-                <span>instalador único Windows 64-bit</span>
-              </div>
-              <div>
-                <strong>SHA-256</strong>
-                <span>verificação antes de instalar</span>
-              </div>
-            </div>
-            <span class="bento-tag">Auto-update + Changelog visual</span>
-          </article>
-
-          <!-- Card 7 (6 col. — novo na v2.1.1) -->
-          <article class="bento-card bento-card--half" data-reveal>
-            <div>
-              <div class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <h3>Interface em 8 idiomas &amp; tradução para 25</h3>
-              <p>Troque menus e botões instantaneamente entre <strong>PT-BR, EN, ES, RU, DE, FR, IT e PL</strong>. Na tradução dos livros, escolha entre <strong>25 idiomas</strong> — com glossários enxadrísticos dedicados, suporte completo a escrita <strong>RTL</strong> (Árabe, Persa e Hebraico) e <strong>cache separado por idioma</strong>.</p>
-            </div>
-            <div class="bento-benchmark">
-              <div>
-                <strong>8 idiomas</strong>
-                <span>na interface do programa</span>
-              </div>
-              <div>
-                <strong>25 idiomas</strong>
-                <span>na saída dos livros (+ RTL)</span>
-              </div>
-            </div>
-            <span class="bento-tag">Cache isolado por idioma · Zero retrabalho</span>
-          </article>
-
-          <!-- Card 8 (6 col. — novo na v2.1.1) -->
-          <article class="bento-card bento-card--half" data-reveal style="--reveal-delay: 60ms;">
-            <div>
-              <div class="bento-icon bento-icon--emerald" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m8 7 4 4-4 4"/><line x1="13" y1="15" x2="17" y2="15"/></svg>
-              </div>
-              <h3>Pronto para livros russos, europeus e não-latinos</h3>
-              <p>Por ler visualmente os pixels da página, o app traduz livros em cirílico, escaneados ou clássicos europeus. Na v2.1.1 adicionamos conversão explícita de iniciais de peças (ex.: <span class="mono">Кр/Ф/Л/С/К → K/Q/R/B/N</span>), preservação de CJK/Devanagari/Árabe e detecção de vez de jogar em 8 idiomas.</p>
-            </div>
-            <div class="bento-benchmark">
-              <div>
-                <strong>Кр→K · Ф→Q</strong>
-                <span>conversão cirílica automática</span>
-              </div>
-              <div>
-                <strong>8 idiomas</strong>
-                <span>detecção de vez nos diagramas</span>
-              </div>
-            </div>
-            <span class="bento-tag">Cirílico · Europeus · CJK · Árabe</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- 6. Como Funciona em 3 Passos -->
     <section id="como-funciona" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">Do Download ao Estudo em 2 Minutos</div>
-          <h2 class="section-title">Três passos simples para <em>começar hoje</em>.</h2>
+          <h2 class="section-title">Três passos simples para começar hoje.</h2>
         </div>
 
         <div class="steps-grid">
           <article class="step-card" data-reveal>
             <div class="step-num">01</div>
             <h3>Instale em 1 clique</h3>
-            <p>Baixe e execute o <span class="mono">ChessTranslate-Setup-2.3.0.exe</span> (44,7 MB). Sem instalar Node.js, Python ou extensões — ele abre em janela própria usando o navegador já presente no Windows.</p>
+            <p>Baixe e execute o <span class="mono">ChessTranslate-Setup-3.0.0.exe</span> (45,0 MB). Sem instalar Node.js, Python ou extensões — ele abre em janela própria usando o Edge/Chrome já presente no Windows.</p>
           </article>
           <article class="step-card" data-reveal style="--reveal-delay: 70ms;">
             <div class="step-num">02</div>
-            <h3>Cole sua chave gratuita (opcional)</h3>
-            <p>Para traduzir PDFs, crie uma chave gratuita no Google AI Studio (Gemini) — ou use DeepSeek, OpenAI ou Grok — e cole em Configurações → APIs. Quer apenas ler em inglês com tabuleiro e Stockfish? Pule este passo.</p>
+            <h3>Conecte sua chave (opcional)</h3>
+            <p>Para traduzir PDFs/PGNs ou gerar aulas de abertura com IA, cole sua chave (Gemini gratuito, DeepSeek, Adaption Labs, ChatGPT ou Grok) em Configurações → APIs. Para estudar offline, pule este passo.</p>
           </article>
           <article class="step-card" data-reveal style="--reveal-delay: 140ms;">
             <div class="step-num">03</div>
-            <h3>Abra seu PDF e estude</h3>
-            <p>Arraste qualquer livro de xadrez para a janela. Traduza página a página, em janela antecipada ou em segundo plano, clique nos lances e analise cada posição direto no tabuleiro.</p>
+            <h3>Abra um livro, PGN ou Playground</h3>
+            <p>Arraste qualquer PDF ou curso PGN para a janela — ou abra o Playground direto na Home para praticar aberturas, jogar contra Stockfish, treinar finais Syzygy e revisar seus erros.</p>
           </article>
         </div>
       </div>
@@ -668,7 +931,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">Transparência e Controle Total</div>
-          <h2 class="section-title">Seus livros, suas chaves e seu disco. <em>Sem intermediários</em>.</h2>
+          <h2 class="section-title">Seus livros, suas chaves e seu disco. Sem intermediários.</h2>
           <p class="section-lead">
             O ChessTranslate não tem login, não coleta telemetria e não cobra mensalidade. Você é dono da sua biblioteca e escolhe exatamente como usar.
           </p>
@@ -676,57 +939,57 @@
 
         <div class="privacy-grid">
           <article class="privacy-card" data-reveal>
-            <h3>Chaves diretas (BYOK)</h3>
-            <p>Suas chaves de API (Gemini, DeepSeek, OpenAI, Grok ou token opcional do Lichess) ficam gravadas apenas em arquivo local no seu PC. As requisições vão direto do seu computador para o provedor escolhido.</p>
+            <h3>Cofre nativo do Windows (BYOK)</h3>
+            <p>Suas chaves (Gemini, DeepSeek, Adaption Labs, OpenAI, Grok e token opcional do Lichess) ficam protegidas no Gerenciador de Credenciais do Windows (DPAPI) — nunca em texto puro no <span class="mono">settings.json</span>.</p>
           </article>
           <article class="privacy-card" data-reveal style="--reveal-delay: 70ms;">
-            <h3>Cache e biblioteca 100% locais</h3>
-            <p>O servidor local escuta estritamente em <span class="mono">127.0.0.1</span>. Traduções, histórico de leitura, glossário enxadrístico personalizado e configurações ficam salvos em <span class="mono">%APPDATA%\ChessTranslate</span>.</p>
+            <h3>Roteamento independente &amp; local</h3>
+            <p>O servidor escuta estritamente em <span class="mono">127.0.0.1</span> com proteção de origem. Traduções, notas, puzzles e configurações ficam salvos em <span class="mono">%APPDATA%\ChessTranslate</span>, com ordem própria para PDF e PGN.</p>
           </article>
           <article class="privacy-card" data-reveal style="--reveal-delay: 140ms;">
-            <h3>Zero aprisionamento (Zero Lock-in)</h3>
-            <p>Não quer depender de nenhuma API? Use o app 100% offline no modo Original com leitura de diagramas Fenshot e Stockfish WASM. Copie qualquer FEN em 1 clique ou abra direto no Lichess.</p>
+            <h3>Zero aprisionamento</h3>
+            <p>Não quer depender de nenhuma API? Use o app 100% offline no modo Original, cursos PGN sem tradução, leitura de diagramas local, busca por posição e Stockfish WASM integrado.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 7.5 Histórico de Atualizações (#atualizacoes) -->
+    <!-- 8. Histórico de Atualizações (#atualizacoes) -->
     <section id="atualizacoes" class="section">
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">Histórico de Atualizações</div>
           <h2 class="section-title">Tudo o que mudou em cada versão</h2>
-          <p class="section-subtitle">Sempre que sair uma nova versão, os detalhes ficam registrados aqui — com link direto para compartilhar.</p>
+          <p class="section-lead">Acompanhe novidades, melhorias e correções em cada lançamento — com link direto por versão para consultar e compartilhar.</p>
         </div>
 
         <div id="changelogMount" class="changelog-wrap" data-reveal>
-          <article id="v2.3.0" class="changelog-featured">
+          <article id="v3.0.0" class="changelog-featured">
             <div class="cl-head">
               <div class="cl-badges">
-                <span class="cl-version-pill">v2.3.0</span>
+                <span class="cl-version-pill">v3.0.0</span>
                 <span class="cl-status-pill">Versão atual</span>
-                <span class="cl-date">30/12/2026</span>
+                <span class="cl-date">01/01/2027</span>
               </div>
             </div>
-            <p class="cl-summary">Motor offline opcional chessimg2pos v2 (MIT), leitura e autocorreção inteligente de lances (backtracking K↔B↔Q, 1↔l, c↔e, lances espaçados e notação descritiva), recorte blindado 1:1, botão minimalista Lido/Original no Editor e novo visual Esmeralda Editorial para os lances.</p>
+            <p class="cl-summary">A maior evolução do ChessTranslate Desktop: além da tradução visual de PDFs, o programa agora traz um estúdio completo para cursos em PGN, o Playground integrado com 4 modos de treino ativo, nova Biblioteca Home, Cofre Multi-API com Adaption Labs e separação estrita entre idioma da interface e de tradução.</p>
             <figure class="cl-preview">
-              <button type="button" class="cl-preview-btn" data-lightbox-src="./assets/move-states-v230.png" data-lightbox-title="Guia visual da nova marcação de lances (v2.3.0)" data-lightbox-alt="Guia visual dos 4 estados de marcação de lances no ChessTranslate v2.3.0: Normal, Ativo, Autocorrigido e Revisar nos temas Papel e Escuro">
-                <img class="cl-preview-img" src="./assets/move-states-v230.png" alt="Guia visual dos 4 estados de marcação de lances no ChessTranslate v2.3.0: Normal, Ativo, Autocorrigido e Revisar nos temas Papel e Escuro" loading="lazy">
+              <button type="button" class="cl-preview-btn" data-lightbox-src="./assets/feature-playground-openings.png" data-lightbox-title="ChessTranslate Desktop v3.0.0 — Aula Guiada de Aberturas por IA" data-lightbox-alt="Playground de Aberturas do ChessTranslate v3.0.0 no modo Aprender com a Defesa Caro-Kann do Avanço, resumo completo agrupado e seta esmeralda no tabuleiro">
+                <img class="cl-preview-img" src="./assets/feature-playground-openings.png" alt="Playground de Aberturas do ChessTranslate v3.0.0 no modo Aprender com a Defesa Caro-Kann do Avanço, resumo completo agrupado e seta esmeralda no tabuleiro" loading="lazy">
               </button>
-              <figcaption class="cl-preview-caption">Nova marcação Esmeralda Editorial (v2.3.0): Normal, Ativo, Autocorrigido e Revisar — clique na imagem para ampliar.</figcaption>
+              <figcaption class="cl-preview-caption">Novo Playground v3.0.0: Aula Guiada de Aberturas por IA, Revisão ancorada no Stockfish, Finais Syzygy e Puzzles com repetição espaçada.</figcaption>
             </figure>
             <div class="cl-actions">
-              <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe" class="btn btn-gold btn-sm">Baixar v2.3.0</a>
-              <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.3.0" class="btn btn-ghost-border btn-sm" target="_blank" rel="noopener noreferrer">Ver release no GitHub</a>
+              <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe" class="btn btn-gold btn-sm">Baixar v3.0.0</a>
+              <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v3.0.0" class="btn btn-ghost-border btn-sm" target="_blank" rel="noopener noreferrer">Ver release no GitHub</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 8. FAQ (Native <details> Accordion, No Headings Inside <summary>) -->
-    <section id="faq" class="section">
+    <!-- 9. FAQ -->
+    <section id="faq" class="section section-deep">
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="eyebrow">Perguntas Frequentes</div>
@@ -742,49 +1005,49 @@
             <details class="faq-item">
               <summary>O ChessTranslate Desktop é realmente gratuito?</summary>
               <div class="faq-answer">
-                <p>Sim. O aplicativo para Windows é gratuito e não tem mensalidade nem plano “Pro”. Ele segue o modelo BYOK (<em>Bring Your Own Key</em>): para traduzir páginas com IA, você conecta sua própria chave de API diretamente no programa.</p>
+                <p>Sim. O aplicativo para Windows é gratuito e não tem mensalidade nem plano “Pro”. Ele segue o modelo BYOK (<em>Bring Your Own Key</em>): para traduções e explicações por IA, você conecta sua própria chave diretamente no programa.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary>Preciso pagar por uma chave de API para traduzir livros?</summary>
+              <summary>Preciso pagar por API para usar livros, PGNs e o Playground?</summary>
               <div class="faq-answer">
-                <p>Não obrigatoriamente. O modelo padrão é o Gemini 3.5 Flash Lite (Google), que oferece cota gratuita no Google AI Studio — suficiente para estudar dezenas de páginas por dia respeitando o intervalo entre chamadas. Se preferir maior volume ou custo baixíssimo, também há suporte nativo ao <strong>DeepSeek (<span class="mono">deepseek-flash</span>)</strong>, ChatGPT (OpenAI) e Grok (xAI), além de fallback automático entre provedores.</p>
+                <p>Não obrigatoriamente. O leitor original de PDF, cursos PGN, busca por posição, diagramas offline (Fenshot / chessimg2pos v2), partidas contra Stockfish, finais e puzzles funcionam sem chave. Para tradução e explicações de IA, você pode começar com a cota gratuita do Gemini (<span class="mono">gemini-3.5-flash-lite</span>) ou conectar opções econômicas como DeepSeek e Adaption Labs (com roteamento separado para PDF e PGN).</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary>Posso traduzir livros em russo ou para outros idiomas além do português?</summary>
+              <summary>O idioma da interface afeta o idioma em que meus livros são traduzidos?</summary>
               <div class="faq-answer">
-                <p>Sim! Na v2.1.1 você pode escolher o idioma da interface (8 opções) e o idioma de saída da tradução dos livros (25 opções, incluindo espanhol, inglês, russo, alemão, francês, japonês, chinês, hindi e idiomas RTL como árabe, persa e hebraico), com cache separado por idioma. Como a leitura é visual, livros originalmente em russo/cirílico e edições europeias também funcionam.</p>
+                <p>Não. Os dois controles são independentes: o idioma da interface (8 opções) define menus, botões, aberturas, finais e explicações da IA no Playground; já o idioma de tradução (25 opções, incluindo cirílico e RTL) vale exclusivamente para a tradução de livros em PDF e cursos PGN.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary>Funciona em PDFs antigos, escaneados ou cheios de figurinhas de peças?</summary>
+              <summary>Quais cursos PGN são compatíveis?</summary>
               <div class="faq-answer">
-                <p>Sim — esse é exatamente o ponto forte do programa. Como o ChessTranslate envia a imagem da página (e recortes ampliados em alta resolução) para modelos de visão, ele não quebra em PDFs escaneados ou com fontes de figurinhas corrompidas. Ainda inclui auditoria anti-alucinação em 2ª passada e correção manual em 1 clique com o botão direito.</p>
+                <p>Qualquer arquivo <span class="mono">.pgn</span> padrão — incluindo cursos do Modern Chess, Chessable e bases pessoais com múltiplos capítulos, variantes aninhadas, comentários e setas coloridas. Você pode traduzir capítulo por capítulo sob demanda e buscar qualquer posição offline direto do tabuleiro.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary>Vai travar em um notebook mais fraco ou com pouca memória RAM?</summary>
+              <summary>Como funciona o Playground de Aberturas, Finais e Puzzles?</summary>
               <div class="faq-answer">
-                <p>Não precisa de computador gamer. Diferente de apps baseados em Electron pesado, o ChessTranslate abre uma janela leve usando o Edge ou Chrome já instalado no Windows. Além disso, traz o Modo Leve nas configurações, que reduz o uso de RAM, pausa o reconhecimento automático ao folhear e limita o Stockfish a 1 linha (profundidade 12).</p>
+                <p>No Playground você escolhe entre <strong>Aberturas</strong> (Aula Guiada pela IA que explica cada lance e depois libera o treino de memória sem setas), <strong>Jogar vs Stockfish</strong> (600–2800 Elo com Revisão de Partida e explicação ancorada no motor), <strong>Finais</strong> (18 posições clássicas com Syzygy 7 peças) e <strong>Puzzles</strong> (seus próprios erros agendados por repetição espaçada Leitner).</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary>O ChessTranslate substitui o ChessBase ou o Lichess?</summary>
+              <summary>Funciona em PDFs antigos, escaneados ou em outros idiomas (como russo)?</summary>
               <div class="faq-answer">
-                <p>Ele complementa ambos. O ChessBase continua imbatível para grandes bases de partidas (<span class="mono">.cbh/.pgn</span>) e preparação profissional; o ChessTranslate resolve o que faltava no estudo de livros em PDF: ler em português sem quebrar notação, testar variantes sem alternar janelas e capturar diagramas offline. Com 1 clique você copia o FEN ou abre a posição direto no Lichess.</p>
+                <p>Sim. Como o programa analisa visualmente cada página, ele lida com PDFs escaneados, fontes de figurinhas corrompidas e alfabeto cirílico (<span class="mono">Кр/Ф/Л/С/К → K/Q/R/B/N</span>), além de oferecer auditoria anti-alucinação e edição instantânea com botão direito.</p>
               </div>
             </details>
 
             <details class="faq-item">
-              <summary>Como funcionam as atualizações do programa no Windows?</summary>
+              <summary>Como funcionam as atualizações automáticas?</summary>
               <div class="faq-answer">
-                <p>O próprio aplicativo verifica discretamente se há uma versão mais nova no GitHub Releases. Quando houver atualização, basta clicar no aviso na barra superior (ou em Configurações → Programa → Sobre &amp; Atualizações): o ChessTranslate baixa o novo instalador, confirma a integridade criptográfica SHA-256, aplica a atualização e mostra um resumo organizado de todas as novidades e correções.</p>
+                <p>O app verifica discretamente se há uma nova versão no GitHub Releases, valida o hash criptográfico SHA-256 antes de instalar e mostra o resumo organizado das novidades e correções — também acessível a qualquer momento na seção <a href="#atualizacoes" style="color:var(--gold-400);">Atualizações</a> aqui do site.</p>
               </div>
             </details>
           </div>
@@ -792,24 +1055,24 @@
       </div>
     </section>
 
-    <!-- 9. CTA Final -->
-    <section class="section" style="padding-top: 0;">
+    <!-- 10. CTA Final -->
+    <section class="section">
       <div class="container">
         <div class="cta-banner" data-reveal>
-          <h2>Pronto para destravar aquela estante de <em>livros de xadrez em PDF</em>?</h2>
-          <p>Instale o ChessTranslate Desktop v2.3.0 em segundos e transforme seu próximo livro em estudo ativo — no seu idioma.</p>
+          <h2>Pronto para destravar seus livros de xadrez, PGNs e treinos em um só lugar?</h2>
+          <p>Instale o ChessTranslate Desktop v3.0.0 em segundos e transforme seu estudo de xadrez no Windows.</p>
           <div class="hero-ctas">
-            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe" class="btn btn-gold btn-lg">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe" class="btn btn-gold btn-lg">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Baixar ChessTranslate v2.3.0 (.exe · 44,7 MB)</span>
+              <span>Baixar ChessTranslate v3.0.0 (.exe · 45,0 MB)</span>
             </a>
-            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.3.0" class="btn btn-ghost-border btn-lg" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v3.0.0" class="btn btn-ghost-border btn-lg" target="_blank" rel="noopener noreferrer">
               <span>Ver release e notas no GitHub</span>
             </a>
           </div>
           <div class="sha-row">
-            <span>SHA-256: 12a773dc…900328</span>
-            <button type="button" id="shaCopyBtn" class="sha-copy-btn" data-hash="12a773dc70d76a7273c89f2710c50712a6731820245a3660649b3da6ee900328">Copiar hash</button>
+            <span>SHA-256: bce06530…1faf64</span>
+            <button type="button" id="shaCopyBtn" class="sha-copy-btn" data-hash="bce065308ad49fce01b417f4751e5b00ee87fb92688d57ea32cecd87c71faf64">Copiar hash</button>
           </div>
           <p class="req-line">Requisitos: Windows 10 ou 11 (64-bit) · Microsoft Edge, Google Chrome, Brave, Opera ou Vivaldi instalado.</p>
         </div>
@@ -827,19 +1090,19 @@
             <path d="M22 48h20v4H22zm2-6h16l-2-6c2-3 4-7 4-11 0-6-4-11-10-13l-2-3-3 5c-4 2-7 6-7 10 0 3 2 5 5 5l5-2-2 6-5 4-1 5z" fill="#ecbf58"/>
           </svg>
           <span class="brand-name">ChessTranslate Desktop</span>
-          <span class="version-pill">v2.3.0</span>
+          <span class="version-pill">v3.0.0</span>
         </div>
-        <p>Software desktop local (BYOK). Nenhuma chave de API é incluída no programa; cada usuário utiliza suas próprias credenciais junto aos provedores (Google Gemini, DeepSeek, OpenAI, xAI). ChessTranslate não é afiliado ao Chess.com, Lichess ou ChessBase.</p>
+        <p>Software desktop local (BYOK). Nenhuma chave de API é incluída no programa; cada usuário utiliza suas próprias credenciais junto aos provedores (Google Gemini, DeepSeek, Adaption Labs, OpenAI, xAI). ChessTranslate não é afiliado ao Chess.com, Lichess ou ChessBase.</p>
         <p style="margin-top:6px;font-size:12px;opacity:.72">Peças de xadrez padrão (Cburnett) por Colin M.L. Burnett via <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">CC BY-SA 3.0</a>) · Modelo offline opcional <a href="https://github.com/mdicio/chessimg2pos" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">chessimg2pos v2</a> (MIT).</p>
       </div>
       <ul class="footer-links">
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
         <li><a href="#antes-depois">Antes e Depois</a></li>
-        <li><a href="#demonstracao">Demonstração</a></li>
-        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#demonstracao">Em Ação</a></li>
         <li><a href="#privacidade">Privacidade</a></li>
         <li><a href="#atualizacoes">Atualizações</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v2.3.0" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+        <li><a href="https://github.com/norival-lab/chesstranslate-releases/releases/tag/v3.0.0" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
       </ul>
     </div>
   </footer>

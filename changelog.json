@@ -1,15 +1,82 @@
 {
-  "latestVersion": "2.3.0",
+  "latestVersion": "3.0.0",
   "repo": "norival-lab/chesstranslate-releases",
   "latest": {
-    "version": "2.3.0",
-    "installerName": "ChessTranslate-Setup-2.3.0.exe",
-    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v2.3.0/ChessTranslate-Setup-2.3.0.exe",
-    "sha256": "12a773dc70d76a7273c89f2710c50712a6731820245a3660649b3da6ee900328",
-    "sizeBytes": 46891776,
-    "releasedAt": "2026-12-30"
+    "version": "3.0.0",
+    "installerName": "ChessTranslate-Setup-3.0.0.exe",
+    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe",
+    "sha256": "bce065308ad49fce01b417f4751e5b00ee87fb92688d57ea32cecd87c71faf64",
+    "sizeBytes": 47219923,
+    "releasedAt": "2027-01-01"
   },
   "releases": [
+    {
+      "version": "3.0.0",
+      "releasedAt": "2027-01-01",
+      "notes": "Lançamento v3.0.0: Estúdio completo de Cursos em PGN (variantes aninhadas, setas, busca por posição offline e tradução por capítulo), Playground integrado (Aberturas com Aula Guiada pela IA + resumo completo + treino de memória, Jogar vs Stockfish 600–2800 Elo + Revisão em 4 pontos, Finais Syzygy 7 peças e Meus Puzzles SRS), Biblioteca Home PDF+PGN, Cofre Multi-API com Adaption Labs e separação total entre idioma da interface e idioma de tradução.",
+      "sitePreview": {
+        "src": "./assets/feature-playground-openings.png",
+        "title": "ChessTranslate Desktop v3.0.0 — Aula Guiada de Aberturas por IA",
+        "alt": "Playground de Aberturas do ChessTranslate v3.0.0 no modo Aprender com a Defesa Caro-Kann do Avanço, resumo completo agrupado e seta esmeralda no tabuleiro",
+        "caption": "Novo Playground v3.0.0: Aula Guiada de Aberturas por IA, Revisão ancorada no Stockfish, Finais Syzygy e Puzzles com repetição espaçada."
+      },
+      "locales": {
+        "pt-BR": {
+          "summary": "A maior evolução do ChessTranslate Desktop: além da tradução visual de PDFs, o programa agora traz um estúdio completo para cursos em PGN, o Playground integrado com 4 modos de treino ativo, nova Biblioteca Home, Cofre Multi-API com Adaption Labs e separação estrita entre idioma da interface e de tradução.",
+          "features": [
+            {
+              "title": "Estúdio completo de cursos em PGN",
+              "description": "Compatível com Modern Chess, Chessable e PGNs com variantes aninhadas. Leitura fluida com figurinhas SVG, setas coloridas, destaque de casas ao passar o mouse, busca por posição 100% offline direto do tabuleiro, tradução capítulo a capítulo sob demanda com cache, favoritos, status de revisão e notas pessoais."
+            },
+            {
+              "title": "Playground integrado — 4 modos de treino",
+              "description": "Aberturas com Aula Guiada pela IA (explica cada lance + resumo completo agrupado antes do treino de memória sem setas, 51 variações em 13 famílias + Lichess/Stockfish + Meus PGNs); Jogar vs Stockfish (600–2800 Elo) com Revisão clicável, 8 classificações SVG, planilha em 2 colunas e IA em 4 pontos ancorada no Stockfish; Finais Syzygy 7 peças (18 posições curadas sem spoilers); e Meus Puzzles com Repetição Espaçada Leitner + Puzzle do Dia."
+            },
+            {
+              "title": "Redesign Desktop, Biblioteca Home & Cofre Multi-API",
+              "description": "Barra superior minimalista, tela inicial separando PDFs e PGNs com gestão de cache direto no cartão, múltiplas chaves por provedor (Gemini, DeepSeek, Adaption Labs, ChatGPT e Grok) protegidas no Gerenciador de Credenciais do Windows, roteamento independente para PDF (visão) vs PGN/Playground (texto econômico) e 11 opções de fonte no leitor."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Idioma da interface separado do idioma de tradução",
+              "description": "Menus, catálogos de aberturas e finais, rótulos Syzygy/SRS, descrições de modelos e explicações da IA no Playground agora seguem estritamente o idioma da interface (uiLang), enquanto targetLang vale apenas para tradução de livros em PDF e PGN."
+            },
+            {
+              "title": "Ordem de lances, diagramas russos e interação nos tabuleiros",
+              "description": "Melhorias no reconhecimento automático de numeração e ordem de lances nos livros, leitura corrigida em diagramas russos, setas e marcação de casas com botão direito em todos os tabuleiros e arraste suave de peças sem fundo recortado."
+            }
+          ]
+        },
+        "en": {
+          "summary": "The biggest ChessTranslate Desktop release yet: alongside visual PDF translation, the app now includes a full PGN course studio, an integrated 4-mode Playground, a redesigned PDF+PGN Home Library, a Multi-API Vault with Adaption Labs, and strict separation between UI language and book translation language.",
+          "features": [
+            {
+              "title": "Full PGN course studio",
+              "description": "Works with Modern Chess, Chessable, and nested-variation PGNs. Smooth reading stream with SVG figurines, colored arrows, square hover highlights, 100% offline position search from the board, on-demand chapter-by-chapter translation with caching, bookmarks, study status, and personal notes."
+            },
+            {
+              "title": "Integrated Playground — 4 active training modes",
+              "description": "Openings with AI Guided Lessons (move-by-move coaching + grouped full recap before zero-arrow memory practice, 51 variations across 13 families + Lichess/Stockfish + My PGNs); Play vs Stockfish (600–2800 Elo) with clickable Game Review, 8 SVG move badges, 2-column sheet, and 4-part Stockfish-grounded AI explanations; 7-piece Syzygy Endgames (18 spoiler-free classic positions); and Personal Puzzles with Leitner spaced repetition + Lichess Daily Puzzle."
+            },
+            {
+              "title": "Desktop redesign, Home Library & Multi-API Vault",
+              "description": "Minimalist toolbar, clean PDF+PGN Home Library with per-card cache deletion, multiple API keys per provider (Gemini, DeepSeek, Adaption Labs, ChatGPT, and Grok) secured in Windows Credential Manager, independent routing for PDF (vision) vs PGN/Playground (budget text), and 11 reader fonts."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Strict UI language vs translation language separation",
+              "description": "Menus, opening/endgame catalogs, Syzygy/SRS labels, model descriptions, and Playground AI explanations now strictly follow uiLang, while targetLang applies exclusively to PDF and PGN translation."
+            },
+            {
+              "title": "Move order, Russian diagrams & board interaction",
+              "description": "Improved automatic move-number and move-order tracking in PDF books, Russian diagram recognition fixes, right-click square highlights and arrows on every board, and clean piece drag ghosts without cropped square backgrounds."
+            }
+          ]
+        }
+      }
+    },
     {
       "version": "2.3.0",
       "releasedAt": "2026-12-30",
