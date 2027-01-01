@@ -1,15 +1,98 @@
 {
-  "latestVersion": "3.0.0",
+  "latestVersion": "3.0.1",
   "repo": "norival-lab/chesstranslate-releases",
   "latest": {
-    "version": "3.0.0",
-    "installerName": "ChessTranslate-Setup-3.0.0.exe",
-    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.0/ChessTranslate-Setup-3.0.0.exe",
-    "sha256": "bce065308ad49fce01b417f4751e5b00ee87fb92688d57ea32cecd87c71faf64",
-    "sizeBytes": 47219923,
+    "version": "3.0.1",
+    "installerName": "ChessTranslate-Setup-3.0.1.exe",
+    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.1/ChessTranslate-Setup-3.0.1.exe",
+    "sha256": "30dc9ec64246bf3963e5d23853421e5116818e10b5bcdd6296f265576f8a17f0",
+    "sizeBytes": 47236740,
     "releasedAt": "2027-01-01"
   },
   "releases": [
+    {
+      "version": "3.0.1",
+      "releasedAt": "2027-01-01",
+      "notes": "Correção v3.0.1: reconciliação automática multi-tabuleiro para diagramas recortados incorretamente (especialmente ao usar ChatGPT/OpenAI em páginas com 2–3 diagramas, incluindo diagramas russos estreitos e sem moldura, com auto-cura de páginas já em cache sem gastar API), correção de bordas pretas duplas/espessas no recorte e instrução box_2d aprimorada para provedores compatíveis com OpenAI.",
+      "locales": {
+        "pt-BR": {
+          "summary": "Atualização focada na confiabilidade do recorte de diagramas: páginas com vários tabuleiros — inclusive traduzidas com ChatGPT/OpenAI ou já salvas no cache — agora detectam e corrigem automaticamente qualquer diagrama fora de posição, sem gastar novas chamadas de API.",
+          "features": [
+            {
+              "title": "Reconciliação automática multi-tabuleiro (inclusive cache existente)",
+              "description": "Novo detector pixel a pixel (com suporte a molduras simples/duplas, diagramas russos estreitos ~26% e tabuleiros hachurados sem moldura) valida cada diagrama ao abrir a página ou exportar EPUB e reposiciona automaticamente caixas trocadas de coluna, duplicadas ou sobre texto — curando páginas já em cache com zero chamadas extras de API."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Recorte em bordas pretas duplas/espessas",
+              "description": "Corrigida a estimativa da cor de fundo em `refineCropToInkBounds` (anel mais largo `±12px` priorizando papel claro quando `±4px` cai na borda escura), impedindo que diagramas como os de Boleslavsky invadam parágrafos vizinhos."
+            },
+            {
+              "title": "Orientação `box_2d` mais precisa para ChatGPT e compatíveis",
+              "description": "Instrução explícita do formato `[ymin, xmin, ymax, xmax]` (escala `0..1000`, Y antes de X, relativa à imagem completa) nos provedores compatíveis com OpenAI."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Focused reliability update for diagram cropping: multi-diagram pages — including those translated with ChatGPT/OpenAI or already saved in cache — now automatically detect and repair misplaced diagram boxes with zero extra API calls.",
+          "features": [
+            {
+              "title": "Automatic multi-board reconciliation (self-heals existing cache)",
+              "description": "New pixel-level detector (supporting single/double frames, narrow ~26% Russian analysis diagrams, and frameless hatched boards) validates every diagram on load and EPUB export, repairing wrong-column, duplicate, or text-cropped boxes and persisting the fix straight into existing cache with zero extra API calls."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Double / thick black border crop fix",
+              "description": "Fixed background-color estimation in `refineCropToInkBounds` (`±12px` light-pixel ring fallback when `±4px` hits a dark outer border), preventing boards like Boleslavsky from pulling in surrounding text paragraphs."
+            },
+            {
+              "title": "Clearer `box_2d` guidance for ChatGPT & compatible providers",
+              "description": "Added explicit `[ymin, xmin, ymax, xmax]` instructions (`0..1000` scale, Y before X, relative to full-page Image #1) for OpenAI-compatible vision providers."
+            }
+          ]
+        },
+        "es": {
+          "summary": "Actualización centrada en la fiabilidad del recorte de diagramas: las páginas con varios tableros — incluso traducidas con ChatGPT/OpenAI o ya guardadas en caché — ahora detectan y corrigen automáticamente cualquier diagrama mal ubicado sin llamadas extra a la API.",
+          "features": [
+            {
+              "title": "Reconciliación automática multitablero (repara caché existente)",
+              "description": "Nuevo detector píxel a píxel (marcos simples/dobles, diagramas rusos estrechos ~26% y tableros sin marco) que valida cada diagrama al abrir la página o exportar EPUB, corrigiendo cajas en columna equivocada, duplicadas o sobre texto sin gastar API."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Recorte en bordes negros dobles/gruesos",
+              "description": "Corregida la detección del color de fondo en `refineCropToInkBounds` (anillo `±12px` priorizando papel claro cuando `±4px` toca un borde oscuro), evitando que el recorte invada párrafos vecinos."
+            },
+            {
+              "title": "Guía `box_2d` mejorada para ChatGPT y compatibles",
+              "description": "Instrucción explícita `[ymin, xmin, ymax, xmax]` (`0..1000`, Y antes de X, relativa a la imagen completa) para proveedores compatibles con OpenAI."
+            }
+          ]
+        },
+        "ru": {
+          "summary": "Обновление надёжности обрезки диаграмм: страницы с несколькими досками — в том числе переведённые через ChatGPT/OpenAI или уже сохранённые в кэше — теперь автоматически находят и исправляют смещённые диаграммы без повторных запросов к API.",
+          "features": [
+            {
+              "title": "Автоматическая сверка нескольких диаграмм (лечит готовый кэш)",
+              "description": "Новый попиксельный детектор (одинарные/двойные рамки, узкие русские диаграммы ~26% и заштрихованные доски без рамки) проверяет каждую диаграмму при открытии страницы и экспорте EPUB, исправляя неверную колонку, дубликаты и захват текста прямо в кэше без лишних вызовов API."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Обрезка толстых и двойных чёрных рамок",
+              "description": "Исправлена оценка фона в `refineCropToInkBounds` (резервное кольцо `±12px` со светлыми пикселями, если `±4px` попадает на чёрную рамку), чтобы диаграммы вроде Болеславского не захватывали соседний текст."
+            },
+            {
+              "title": "Уточнённая инструкция `box_2d` для ChatGPT и совместимых API",
+              "description": "Явное указание формата `[ymin, xmin, ymax, xmax]` (шкала `0..1000`, сначала Y, затем X, относительно полной страницы) для OpenAI-совместимых провайдеров."
+            }
+          ]
+        }
+      }
+    },
     {
       "version": "3.0.0",
       "releasedAt": "2027-01-01",
