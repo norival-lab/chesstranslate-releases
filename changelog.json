@@ -49,6 +49,8 @@
           ]
         },
         "en": {
+          "previewTitle": "ChessTranslate Desktop v3.0.0 — AI Guided Opening Lessons",
+          "previewCaption": "New Playground v3.0.0: AI Guided Opening Lessons, Stockfish-grounded Review, Syzygy Endgames, and spaced-repetition Puzzles.",
           "summary": "The biggest ChessTranslate Desktop release yet: alongside visual PDF translation, the app now includes a full PGN course studio, an integrated 4-mode Playground, a redesigned PDF+PGN Home Library, a Multi-API Vault with Adaption Labs, and strict separation between UI language and book translation language.",
           "features": [
             {
@@ -72,6 +74,64 @@
             {
               "title": "Move order, Russian diagrams & board interaction",
               "description": "Improved automatic move-number and move-order tracking in PDF books, Russian diagram recognition fixes, right-click square highlights and arrows on every board, and clean piece drag ghosts without cropped square backgrounds."
+            }
+          ]
+        },
+        "es": {
+          "previewTitle": "ChessTranslate Desktop v3.0.0 — Lección Guiada de Aperturas por IA",
+          "previewCaption": "Nuevo Playground v3.0.0: Lección Guiada de Aperturas por IA, Revisión con Stockfish, Finales Syzygy y Puzzles con repetición espaciada.",
+          "summary": "La mayor evolución de ChessTranslate Desktop: además de la traducción visual de PDFs, ahora incluye un estudio completo para cursos PGN, el Playground integrado con 4 modos de entrenamiento activo, nueva Biblioteca Inicio, Bóveda Multi-API con Adaption Labs y separación estricta entre idioma de interfaz y de traducción.",
+          "features": [
+            {
+              "title": "Estudio completo de cursos PGN",
+              "description": "Compatible con Modern Chess, Chessable y PGNs con variantes anidadas. Lectura fluida con figuritas SVG, flechas de colores, resalte de casillas al pasar el ratón, búsqueda por posición 100% offline, traducción capítulo a capítulo con caché, favoritos, estado de estudio y notas personales."
+            },
+            {
+              "title": "Playground integrado — 4 modos de entrenamiento",
+              "description": "Aperturas con Lección Guiada por IA (plan y función de cada jugada + resumen completo antes de practicar de memoria sin flechas, 51 variantes en 13 familias + Lichess/Stockfish + Mis PGNs); Jugar vs Stockfish (600–2800 Elo) con Revisión clicable, 8 insignias SVG, planilla en 2 columnas e IA en 4 puntos; Finales Syzygy 7 piezas (18 posiciones sin spoilers); y Mis Puzzles con repetición espaciada Leitner + Puzzle Diario."
+            },
+            {
+              "title": "Rediseño Desktop, Biblioteca Inicio y Bóveda Multi-API",
+              "description": "Barra superior minimalista, inicio separando PDFs y PGNs con borrado de caché por tarjeta, varias claves por proveedor (Gemini, DeepSeek, Adaption Labs, ChatGPT y Grok) en el Administrador de Credenciales de Windows, enrutamiento independiente PDF (visión) vs PGN/Playground (texto) y 11 fuentes."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Idioma de interfaz separado del idioma de traducción",
+              "description": "Menús, catálogos de aperturas y finales, etiquetas Syzygy/SRS, modelos y explicaciones IA del Playground siguen estrictamente uiLang; targetLang aplica solo a libros PDF y PGN."
+            },
+            {
+              "title": "Orden de jugadas, diagramas rusos e interacción en tableros",
+              "description": "Mejoras en numeración automática y orden de jugadas, correcciones en diagramas rusos, flechas y marcas con clic derecho en todos los tableros y arrastre limpio de piezas."
+            }
+          ]
+        },
+        "ru": {
+          "previewTitle": "ChessTranslate Desktop v3.0.0 — Урок дебютов с ИИ",
+          "previewCaption": "Новый Playground v3.0.0: уроки дебютов с ИИ, разбор по Stockfish, эндшпили Syzygy и задачи с интервальным повторением.",
+          "summary": "Крупнейший релиз ChessTranslate Desktop: помимо визуального перевода PDF, теперь есть полноценная студия курсов PGN, встроенный Playground с 4 режимами тренировки, новая библиотека PDF+PGN, хранилище Multi-API с Adaption Labs и строгое разделение языка интерфейса и перевода.",
+          "features": [
+            {
+              "title": "Полноценная студия курсов PGN",
+              "description": "Поддержка Modern Chess, Chessable и вложенных вариантов. Удобное чтение с SVG-фигурками, цветными стрелками, подсветкой полей при наведении, офлайн-поиск позиции с доски, перевод по главам с кэшем, закладки, статусы и личные заметки."
+            },
+            {
+              "title": "Встроенный Playground — 4 режима тренировки",
+              "description": "Дебюты с пошаговым уроком ИИ (разбор каждого хода + итоговая сводка перед тренировкой по памяти без стрелок, 51 вариант в 13 дебютах + Lichess/Stockfish + Мои PGN); Игра со Stockfish (600–2800 Эло) с графиком оценки, 8 значками SVG, таблицей в 2 колонки и объяснением из 4 пунктов; Эндшпили Syzygy 7 фигур (18 позиций без спойлеров); Задачи SRS (Лейтнер) + задача дня."
+            },
+            {
+              "title": "Редизайн, библиотека и хранилище Multi-API",
+              "description": "Минималистичная панель, главная с разделением PDF и PGN и управлением кэшем на карточке, несколько ключей на провайдера (Gemini, DeepSeek, Adaption Labs, ChatGPT, Grok) в Диспетчере учётных данных Windows, отдельные маршруты PDF/PGN и 11 шрифтов."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Разделение языка интерфейса и языка перевода",
+              "description": "Меню, каталоги дебютов и эндшпилей, подписи Syzygy/SRS, описания моделей и ИИ в Playground теперь строго следуют uiLang, а targetLang относится только к переводу PDF и PGN."
+            },
+            {
+              "title": "Порядок ходов, русские диаграммы и взаимодействие с доской",
+              "description": "Улучшено автоопределение нумерации и порядка ходов в книгах, исправлено чтение русских диаграмм, добавлены стрелки и метки правой кнопкой на всех досках и плавное перетаскивание фигур."
             }
           ]
         }
@@ -120,6 +180,8 @@
           ]
         },
         "en": {
+          "previewTitle": "Visual guide to the new move highlights (v2.3.0)",
+          "previewCaption": "New Emerald Editorial highlights (v2.3.0): Normal, Active, Auto-corrected, and Review — click to expand.",
           "summary": "Major leap in diagram and move recognition accuracy: optional chessimg2pos v2 (MIT) offline engine, smart OCR move repair, bulletproof 1:1 diagram cropping, minimalist Read/Original toggle in the Editor, and the new Emerald Editorial move highlight style (Normal, Active, Auto-corrected, Review).",
           "features": [
             {
@@ -147,6 +209,72 @@
             {
               "title": "Legality & side-to-move validation",
               "description": "Visual detection of printed side-to-move margin squares (hollow = White, solid black = Black), explicit opponent-in-check rule validation, and amber ring highlights on uncertain squares."
+            }
+          ]
+        },
+        "es": {
+          "previewTitle": "Guía visual del nuevo marcado de jugadas (v2.3.0)",
+          "previewCaption": "Nuevo marcado Esmeralda Editorial (v2.3.0): Normal, Activa, Autocorregida y Revisar.",
+          "summary": "Gran salto en precisión de diagramas y jugadas: motor offline opcional chessimg2pos v2 (MIT), autocorrección inteligente OCR, recorte 1:1 blindado, botón minimalista Leído/Original en el Editor y estilo Esmeralda Editorial para jugadas.",
+          "features": [
+            {
+              "title": "Motor offline opcional de alta precisión (chessimg2pos v2 · MIT)",
+              "description": "Descarga bajo demanda en Ajustes → Tablero (verificado SHA-256). Los diagramas recortados usan chessimg2pos v2 automáticamente y las páginas completas siguen usando Fenshot."
+            },
+            {
+              "title": "Lectura y autocorrección inteligente de jugadas",
+              "description": "Backtracking multi-ply (K↔B↔Q), corrección segura 1↔l y c↔e, promociones sin pieza, anclaje completo de variantes, etiquetas A)/B)/B2.1), notación espaciada y soporte descriptivo inglés."
+            },
+            {
+              "title": "Nuevo estilo Esmeralda Editorial",
+              "description": "Cuatro estados limpios: Normal, Activa (esmeralda), Autocorregida (barra y punto verde) y Revisar (coral suave y punto rojo)."
+            },
+            {
+              "title": "Botón Leído | Original en el Editor (Alt+O)",
+              "description": "Icono discreto exclusivo del modo Editor para superponer el diagrama original en el mismo marco del tablero."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Recorte 1:1 blindado de diagramas",
+              "description": "Recuperación geométrica del marco cuando faltan filas o columnas y reintento automático expandido (1,28×)."
+            },
+            {
+              "title": "Validación de legalidad y turno",
+              "description": "Detección visual del cuadrado de turno en el margen, validación explícita de jaque rival y aviso ámbar en casillas inciertas."
+            }
+          ]
+        },
+        "ru": {
+          "previewTitle": "Визуальный гид по подсветке ходов (v2.3.0)",
+          "previewCaption": "Новый стиль Emerald Editorial (v2.3.0): обычный, активный, исправленный и проверить.",
+          "summary": "Большой скачок в точности распознавания диаграмм и ходов: опциональный офлайн-движок chessimg2pos v2 (MIT), умное автоисправление OCR, защищённая обрезка 1:1, кнопка «Распознано/Оригинал» в редакторе и стиль Emerald Editorial.",
+          "features": [
+            {
+              "title": "Опциональный точный офлайн-движок (chessimg2pos v2 · MIT)",
+              "description": "Скачивается в Настройки → Доска (с проверкой SHA-256). Вырезанные диаграммы читаются через chessimg2pos v2, а целые страницы остаются на Fenshot."
+            },
+            {
+              "title": "Умный разбор и автоисправление ходов OCR",
+              "description": "Перебор похожих фигур (K↔B↔Q), безопасное исправление 1↔l и c↔e, превращения без фигуры, точная привязка вариантов и поддержка английской описательной нотации."
+            },
+            {
+              "title": "Новый стиль Emerald Editorial",
+              "description": "Четыре чистых состояния: обычный, активный (изумрудный), исправленный (зелёная точка) и проверить (мягкий коралловый)."
+            },
+            {
+              "title": "Кнопка «Распознано | Оригинал» в редакторе (Alt+O)",
+              "description": "Компактная кнопка только в режиме правки для наложения оригинальной диаграммы поверх доски."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Надёжная обрезка диаграмм 1:1",
+              "description": "Геометрическое восстановление рамки при срезанных краях и автоповтор с расширенным квадратом (1,28×)."
+            },
+            {
+              "title": "Проверка легальности и очереди хода",
+              "description": "Распознавание маркера очереди хода на полях, проверка шаха сопернику и подсветка неуверенных клеток."
             }
           ]
         }
@@ -224,6 +352,76 @@
             {
               "title": "Local server Origin/Host hardening",
               "description": "All /api/* routes now validate Host and Origin headers to reject cross-origin browser requests with HTTP 403."
+            }
+          ]
+        },
+        "es": {
+          "summary": "Gran actualización enfocada en lectura, seguridad y portabilidad: exporta libros traducidos a EPUB 3, gestiona caché por libro, usa piezas Cburnett oficiales, ajusta el ancho hasta el 100% y protege tus claves en Windows Credential Manager.",
+          "features": [
+            {
+              "title": "Exportación a EPUB 3",
+              "description": "Exporta páginas traducidas en caché a .epub con capítulos, diagramas, soporte RTL y 4 modos de portada."
+            },
+            {
+              "title": "Caché individual por libro",
+              "description": "Consulta el espacio ocupado por cada libro y borra uno solo sin afectar el resto."
+            },
+            {
+              "title": "Piezas Cburnett por defecto",
+              "description": "Los 12 SVGs clásicos de Cburnett (CC BY-SA 3.0) integrados 100% offline."
+            },
+            {
+              "title": "Botón rápido de Motor y Barra de Evaluación",
+              "description": "Activa o desactiva Stockfish y la barra lateral en un clic."
+            },
+            {
+              "title": "Ancho fluido 100% + deslizador libre (45%–100%)",
+              "description": "Sin límite fijo de 1440px para aprovechar monitores grandes y ultrawide."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Bóveda nativa de Windows para claves API",
+              "description": "Credenciales guardadas en el Administrador de Credenciales de Windows (DPAPI) con migración automática y vista enmascarada."
+            },
+            {
+              "title": "Protección Origin/Host en el servidor local",
+              "description": "Las rutas /api/* bloquean peticiones externas de navegador con HTTP 403."
+            }
+          ]
+        },
+        "ru": {
+          "summary": "Крупное обновление для чтения, безопасности и портативности: экспорт в EPUB 3, кэш по книгам, классические фигуры Cburnett, ширина до 100% экрана и защита ключей в Диспетчере учётных данных Windows.",
+          "features": [
+            {
+              "title": "Экспорт переведённых книг в EPUB 3",
+              "description": "Сохраняйте переведённые страницы в .epub с главами, диаграммами, поддержкой RTL и 4 вариантами обложки."
+            },
+            {
+              "title": "Управление кэшем по книгам",
+              "description": "Просматривайте размер кэша каждой книги и удаляйте нужные по отдельности."
+            },
+            {
+              "title": "Фигуры Cburnett по умолчанию",
+              "description": "12 классических SVG-фигур Cburnett (CC BY-SA 3.0) встроены 100% офлайн."
+            },
+            {
+              "title": "Быстрая кнопка движка и шкалы оценки",
+              "description": "Включайте или выключайте Stockfish и шкалу оценки одним кликом."
+            },
+            {
+              "title": "Ширина до 100% + ползунок (45%–100%)",
+              "description": "Снято ограничение 1440px для широких и ультрашироких мониторов."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Безопасное хранилище ключей Windows",
+              "description": "Ключи и токен Lichess перенесены в Диспетчер учётных данных Windows (DPAPI) с маскировкой в интерфейсе."
+            },
+            {
+              "title": "Защита Origin/Host на локальном сервере",
+              "description": "Маршруты /api/* отклоняют сторонние запросы браузера с кодом HTTP 403."
             }
           ]
         }
@@ -311,6 +509,60 @@
               "description": "Fixed top clipping of the welcome card on shorter screens (e.g., 1366×768), keeping the logo, highlights, and Recent Books cleanly visible."
             }
           ]
+        },
+        "es": {
+          "summary": "Esta actualización añade soporte para DeepSeek, interfaz en 8 idiomas, traducción de libros a 25 idiomas (con RTL), pestaña dedicada de APIs y aislamiento de caché por idioma.",
+          "features": [
+            {
+              "title": "Soporte de DeepSeek (deepseek-flash)",
+              "description": "Proveedor multimodal económico con respaldo automático ante límites (429), falta de saldo (402) o error temporal (503)."
+            },
+            {
+              "title": "Interfaz en 8 idiomas",
+              "description": "Cambia instantáneamente entre portugués, inglés, español, ruso, alemán, francés, italiano y polaco."
+            },
+            {
+              "title": "25 idiomas de traducción (con soporte RTL)",
+              "description": "Glosarios dedicados y aislamiento correcto de jugadas en idiomas RTL (árabe, persa y hebreo)."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Caché aislado por idioma",
+              "description": "Cada idioma conserva ahora su propio caché sin sobrescribir traducciones anteriores."
+            },
+            {
+              "title": "Preservación de alfabetos y notación multilingüe",
+              "description": "Conserva CJK, hindi y árabe, convierte letras cirílicas (Кр=K, Ф=Q, Л=R, С=B, К=N) y detecta el turno en 8 idiomas."
+            }
+          ]
+        },
+        "ru": {
+          "summary": "Добавлена поддержка DeepSeek, интерфейс на 8 языках, перевод книг на 25 языков (включая RTL), отдельная вкладка API и изоляция кэша по языкам.",
+          "features": [
+            {
+              "title": "Поддержка DeepSeek (deepseek-flash)",
+              "description": "Экономичный мультимодальный провайдер с автопереключением при 429, 402 и 503."
+            },
+            {
+              "title": "Интерфейс на 8 языках",
+              "description": "Мгновенное переключение между португальским, английским, испанским, русским, немецким, французским, итальянским и польским."
+            },
+            {
+              "title": "25 языков перевода (с поддержкой RTL)",
+              "description": "Специальные глоссарии и корректный вывод ходов в языках справа налево."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Изоляция кэша по языкам",
+              "description": "Перевод одной страницы на другой язык больше не перезаписывает предыдущий кэш."
+            },
+            {
+              "title": "Поддержка разных алфавитов и кириллицы",
+              "description": "Сохраняются CJK, хинди и арабский; добавлена конвертация кириллицы (Кр=K, Ф=Q, Л=R, С=B, К=N) и определение очереди хода на 8 языках."
+            }
+          ]
         }
       }
     },
@@ -359,6 +611,42 @@
             {
               "title": "Single Windows installer with auto-updates",
               "description": "Lightweight Node SEA executable (no Electron bloat) with SHA-256 update verification."
+            }
+          ],
+          "fixes": []
+        },
+        "es": {
+          "summary": "Primera versión empaquetada para Windows que une traducción visual de PDFs, lectura offline de diagramas y estudio interactivo con motor.",
+          "features": [
+            {
+              "title": "Traducción visual fiel de PDFs de ajedrez",
+              "description": "Conserva columnas, tablas, figuritas y diagramas con soporte para Gemini, ChatGPT y Grok."
+            },
+            {
+              "title": "Tablero de estudio + lectura offline (Fenshot)",
+              "description": "Haz clic o recorta cualquier diagrama para cargarlo sin conexión y sigue las jugadas desde el texto."
+            },
+            {
+              "title": "Stockfish WASM + Lichess integrados",
+              "description": "Análisis local con respaldo en Lichess Cloud Eval, Syzygy Tablebase y Modo Sin Spoilers."
+            }
+          ],
+          "fixes": []
+        },
+        "ru": {
+          "summary": "Первый лёгкий установочный релиз для Windows, объединяющий визуальный перевод PDF, офлайн-чтение диаграмм и анализ с движком.",
+          "features": [
+            {
+              "title": "Точный визуальный перевод шахматных PDF",
+              "description": "Сохраняет колонки, таблицы, фигурки и диаграммы с поддержкой Gemini, ChatGPT и Grok."
+            },
+            {
+              "title": "Доска + офлайн-чтение диаграмм (Fenshot)",
+              "description": "Нажимайте или вырезайте любую диаграмму без интернета и переходите по ходам прямо в тексте."
+            },
+            {
+              "title": "Встроенный Stockfish WASM + Lichess",
+              "description": "Локальный анализ с поддержкой Cloud Eval, Syzygy Tablebase и режима без спойлеров."
             }
           ],
           "fixes": []

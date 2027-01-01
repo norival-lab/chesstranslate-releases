@@ -2,6 +2,72 @@
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const I18N = window.SITE_I18N || { supported: ['pt-BR'], normalizeLang: () => 'pt-BR', dicts: {} };
+  const STORAGE_KEY = 'ct_site_lang';
+  let currentLang = 'pt-BR';
+  let changelogData = null;
+
+  const tr = (key, vars = null) => {
+    const dict = I18N.dicts[currentLang] || I18N.dicts['pt-BR'] || {};
+    const fb = I18N.dicts['pt-BR'] || {};
+    let str = dict[key] !== undefined ? dict[key] : (fb[key] !== undefined ? fb[key] : key);
+    if (vars && typeof vars === 'object') {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+    }
+    return str;
+  };
+
+  /* Safe lightweight rich-text parser (**bold**, _italic_, `code`) — ZERO innerHTML */
+  function renderSafeRichText(target, rawText) {
+    target.textContent = '';
+    const src = String(rawText || '');
+    const re = /(\*\*[^*]+\*\*|`[^`]+`|_[^_]+_)/g;
+    let lastIdx = 0;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      if (m.index > lastIdx) {
+        target.appendChild(document.createTextNode(src.slice(lastIdx, m.index)));
+      }
+      const tok = m[0];
+      let node;
+      if (tok.startsWith('**')) {
+        node = document.createElement('strong');
+        node.textContent = tok.slice(2, -2);
+      } else if (tok.startsWith('`')) {
+        node = document.createElement('code');
+        node.className = 'mono';
+        node.textContent = tok.slice(1, -1);
+      } else {
+        node = document.createElement('em');
+        node.textContent = tok.slice(1, -1);
+      }
+      target.appendChild(node);
+      lastIdx = re.lastIndex;
+    }
+    if (lastIdx < src.length) {
+      target.appendChild(document.createTextNode(src.slice(lastIdx)));
+    }
+  }
+
+  function resolveInitialLang() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const fromUrl = I18N.normalizeLang(qs.get('lang'));
+      if (fromUrl) return fromUrl;
+    } catch {
+      // ignore
+    }
+    try {
+      const stored = I18N.normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+      if (stored) return stored;
+    } catch {
+      // ignore
+    }
+    const navLang = I18N.normalizeLang(navigator.language || '');
+    return navLang || 'pt-BR';
+  }
 
   /* 1. Sticky Header Scroll State (IntersectionObserver on 24px sentinel) */
   const header = document.getElementById('siteHeader');
@@ -20,11 +86,16 @@
   /* 2. Mobile Navigation Drawer Toggle */
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
+  const syncMobileMenuAria = () => {
+    if (!mobileMenuBtn) return;
+    const open = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+    mobileMenuBtn.setAttribute('aria-label', tr(open ? 'nav.menuClose' : 'nav.menuOpen'));
+  };
   if (mobileMenuBtn && mobileNav) {
     const setMenuOpen = (open) => {
       mobileMenuBtn.setAttribute('aria-expanded', String(open));
-      mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
       mobileNav.hidden = !open;
+      syncMobileMenuAria();
     };
     mobileMenuBtn.addEventListener('click', () => {
       const open = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
@@ -65,6 +136,14 @@
   }
 
   /* 4. Reusable Accessible Tab Controller (Feature Explorer + Animated Demos) */
+  function syncPauseButtonLabel(btn) {
+    if (!btn) return;
+    const paused = btn.dataset.state === 'paused';
+    const labelEl = btn.querySelector('.pause-label');
+    if (labelEl) labelEl.textContent = tr(paused ? 'demo.play' : 'demo.pause');
+    btn.setAttribute('aria-label', tr(paused ? 'demo.playAria' : 'demo.pauseAria'));
+  }
+
   function hydrateDemoPanelMedia(panel) {
     const img = panel.querySelector('img[data-gif]');
     const btn = panel.querySelector('.demo-pause-btn');
@@ -74,10 +153,8 @@
     img.src = startPaused ? img.dataset.poster : img.dataset.gif;
     img.dataset.playing = String(!startPaused);
     if (btn) {
-      const labelEl = btn.querySelector('.pause-label');
-      if (labelEl) labelEl.textContent = startPaused ? 'Reproduzir' : 'Pausar';
-      btn.setAttribute('aria-label', startPaused ? 'Reproduzir animação' : 'Pausar animação');
       btn.dataset.state = startPaused ? 'paused' : 'playing';
+      syncPauseButtonLabel(btn);
     }
   }
 
@@ -150,7 +227,6 @@
     onSelect: (panel) => hydrateDemoPanelMedia(panel),
   });
 
-  // Deep-link support for feature tabs (e.g. #featPanelPgn)
   const initialHash = (window.location.hash || '').replace(/^#/, '');
   if (featureTabsCtrl && initialHash && /^featPanel/.test(initialHash)) {
     const matchTab = featureTabsCtrl.tabs.find((t) => t.getAttribute('data-panel-id') === initialHash);
@@ -160,7 +236,6 @@
     }
   }
 
-  // Pause / Play GIF toggle (NO aria-pressed when label text toggles, per WCAG guidance)
   document.querySelectorAll('.demo-pause-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const panel = btn.closest('.demo-panel');
@@ -170,14 +245,12 @@
       const nextPlaying = !currentlyPlaying;
       img.dataset.playing = String(nextPlaying);
       img.src = nextPlaying ? img.dataset.gif : img.dataset.poster;
-      const labelEl = btn.querySelector('.pause-label');
-      if (labelEl) labelEl.textContent = nextPlaying ? 'Pausar' : 'Reproduzir';
-      btn.setAttribute('aria-label', nextPlaying ? 'Pausar animação' : 'Reproduzir animação');
       btn.dataset.state = nextPlaying ? 'playing' : 'paused';
+      syncPauseButtonLabel(btn);
     });
   });
 
-  /* 5. Global Lightbox <dialog> (Modern Web Guidance + Safari/Legacy Fallbacks) */
+  /* 5. Global Lightbox <dialog> */
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxTitle = document.getElementById('lightboxTitle');
@@ -210,7 +283,7 @@
       const trigger = e.target.closest('[data-lightbox-src]');
       if (!trigger) return;
       const src = trigger.dataset.lightboxSrc;
-      const title = trigger.dataset.lightboxTitle || 'Prévia do ChessTranslate Desktop';
+      const title = trigger.dataset.lightboxTitle || tr('lightbox.defaultTitle');
       const alt = trigger.dataset.lightboxAlt || title;
       if (!src) return;
       delete lightbox.dataset.closing;
@@ -221,27 +294,22 @@
     });
 
     lightboxClose?.addEventListener('click', closeLightboxGracefully);
-
     lightbox.addEventListener('cancel', (e) => {
       e.preventDefault();
       closeLightboxGracefully();
     });
-
     lightbox.addEventListener('close', () => {
       delete lightbox.dataset.closing;
       lightbox.returnValue = '';
     });
 
-    // Fallback for browsers without <dialog closedby="any"> (e.g., Safari)
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e, dialog) => {
         const r = dialog.getBoundingClientRect();
         return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
       };
       let pressedOutside = false;
-      lightbox.addEventListener('pointerdown', (e) => {
-        pressedOutside = isOutside(e, lightbox);
-      });
+      lightbox.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, lightbox); });
       lightbox.addEventListener('pointerup', (e) => {
         if (pressedOutside && isOutside(e, lightbox)) closeLightboxGracefully();
       });
@@ -251,13 +319,15 @@
   /* 6. FAQ Expand / Collapse All Toggle */
   const faqList = document.getElementById('faqList');
   const faqToggleAllBtn = document.getElementById('faqToggleAllBtn');
+  const syncFaqButton = () => {
+    if (!faqList || !faqToggleAllBtn) return;
+    const items = [...faqList.querySelectorAll('details')];
+    const allOpen = items.length > 0 && items.every((d) => d.open);
+    faqToggleAllBtn.setAttribute('aria-expanded', String(allOpen));
+    faqToggleAllBtn.textContent = tr(allOpen ? 'faq.collapseAll' : 'faq.expandAll');
+  };
   if (faqList && faqToggleAllBtn) {
     const items = [...faqList.querySelectorAll('details')];
-    const syncFaqButton = () => {
-      const allOpen = items.length > 0 && items.every((d) => d.open);
-      faqToggleAllBtn.setAttribute('aria-expanded', String(allOpen));
-      faqToggleAllBtn.textContent = allOpen ? 'Recolher todas' : 'Expandir todas';
-    };
     faqToggleAllBtn.addEventListener('click', () => {
       const expand = faqToggleAllBtn.getAttribute('aria-expanded') !== 'true';
       for (const d of items) d.open = expand;
@@ -284,20 +354,20 @@
         document.execCommand('copy');
         ta.remove();
       }
-      const prev = shaCopyBtn.textContent;
-      shaCopyBtn.textContent = 'Copiado!';
+      shaCopyBtn.textContent = tr('cta.copied');
       setTimeout(() => {
-        shaCopyBtn.textContent = prev;
+        shaCopyBtn.textContent = tr('cta.copyHash');
       }, 1800);
     });
   }
 
-  /* 8. Changelog History (#atualizacoes) hydrated from ./changelog.json */
+  /* 8. Changelog History (#atualizacoes) hydrated from ./changelog.json in active language */
   const changelogMount = document.getElementById('changelogMount');
-  const formatBrDate = (iso) => {
+  const formatDate = (iso) => {
     const raw = String(iso || '').slice(0, 10);
     const parts = raw.split('-');
     if (parts.length !== 3) return raw;
+    if (currentLang === 'en') return `${parts[0]}-${parts[1]}-${parts[2]}`;
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
   };
   const makeEl = (tag, cls, text) => {
@@ -310,8 +380,7 @@
     const list = Array.isArray(items) ? items.filter((it) => it && (it.title || it.description)) : [];
     if (!list.length) return null;
     const col = makeEl('div', `cl-group cl-group--${kind}`);
-    const heading = makeEl('h4', 'cl-group-title', titleText);
-    col.appendChild(heading);
+    col.appendChild(makeEl('h4', 'cl-group-title', titleText));
     const ul = makeEl('ul', 'cl-list');
     for (const item of list) {
       const li = makeEl('li', 'cl-item');
@@ -322,31 +391,35 @@
     col.appendChild(ul);
     return col;
   };
-  const renderChangelog = (data) => {
+
+  const renderChangelog = (data, { allowScrollHash = false } = {}) => {
     if (!changelogMount || !Array.isArray(data?.releases) || !data.releases.length) return;
     const repo = data.repo || 'norival-lab/chesstranslate-releases';
     const latestVer = String(data.latestVersion || data.releases[0].version || '').replace(/^v/i, '');
     const latestInfo = data.latest || {};
     const frag = document.createDocumentFragment();
+    const pickLocale = (rel) =>
+      rel.locales?.[currentLang] || rel.locales?.en || rel.locales?.['pt-BR'] || {};
 
     const [latest, ...older] = data.releases;
     if (latest) {
       const ver = String(latest.version || '').replace(/^v/i, '');
-      const loc = latest.locales?.['pt-BR'] || latest.locales?.en || {};
+      const loc = pickLocale(latest);
       const card = makeEl('article', 'changelog-featured');
       card.id = `v${ver}`;
 
       const top = makeEl('div', 'cl-head');
       const badges = makeEl('div', 'cl-badges');
       badges.appendChild(makeEl('span', 'cl-version-pill', `v${ver}`));
-      if (ver === latestVer) badges.appendChild(makeEl('span', 'cl-status-pill', 'Versão atual'));
-      if (latest.releasedAt) badges.appendChild(makeEl('span', 'cl-date', formatBrDate(latest.releasedAt)));
+      if (ver === latestVer) badges.appendChild(makeEl('span', 'cl-status-pill', tr('cl.current')));
+      if (latest.releasedAt) badges.appendChild(makeEl('span', 'cl-date', formatDate(latest.releasedAt)));
       top.appendChild(badges);
 
-      const copyBtn = makeEl('button', 'cl-copy-link', 'Copiar link desta versão');
+      const copyBtn = makeEl('button', 'cl-copy-link', tr('cl.copyLink'));
       copyBtn.type = 'button';
       copyBtn.addEventListener('click', async () => {
-        const shareUrl = `${window.location.origin}${window.location.pathname}#v${ver}`;
+        const shortCode = currentLang === 'pt-BR' ? 'pt' : currentLang;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?lang=${shortCode}#v${ver}`;
         try {
           await navigator.clipboard.writeText(shareUrl);
         } catch {
@@ -359,19 +432,17 @@
           document.execCommand('copy');
           ta.remove();
         }
-        copyBtn.textContent = 'Link copiado!';
-        setTimeout(() => { copyBtn.textContent = 'Copiar link desta versão'; }, 1800);
+        copyBtn.textContent = tr('cl.copiedLink');
+        setTimeout(() => { copyBtn.textContent = tr('cl.copyLink'); }, 1800);
       });
       top.appendChild(copyBtn);
       card.appendChild(top);
 
-      if (loc.summary) {
-        card.appendChild(makeEl('p', 'cl-summary', loc.summary));
-      }
+      if (loc.summary) card.appendChild(makeEl('p', 'cl-summary', loc.summary));
 
       const grid = makeEl('div', 'cl-grid');
-      const featCol = buildReleaseGroup('Novidades', loc.features, 'feat');
-      const fixCol = buildReleaseGroup('Correções & Segurança', loc.fixes, 'fix');
+      const featCol = buildReleaseGroup(tr('cl.features'), loc.features, 'feat');
+      const fixCol = buildReleaseGroup(tr('cl.fixes'), loc.fixes, 'fix');
       if (featCol) grid.appendChild(featCol);
       if (fixCol) grid.appendChild(fixCol);
       if (grid.childNodes.length) card.appendChild(grid);
@@ -381,27 +452,26 @@
         const btn = makeEl('button', 'cl-preview-btn');
         btn.type = 'button';
         btn.dataset.lightboxSrc = latest.sitePreview.src;
-        btn.dataset.lightboxTitle = latest.sitePreview.title || `Novidades da v${ver}`;
-        btn.dataset.lightboxAlt = latest.sitePreview.alt || btn.dataset.lightboxTitle;
+        btn.dataset.lightboxTitle = loc.previewTitle || latest.sitePreview.title || `v${ver}`;
+        btn.dataset.lightboxAlt = loc.previewCaption || latest.sitePreview.alt || btn.dataset.lightboxTitle;
         const img = makeEl('img', 'cl-preview-img');
         img.src = latest.sitePreview.src;
-        img.alt = latest.sitePreview.alt || '';
+        img.alt = btn.dataset.lightboxAlt;
         img.loading = 'lazy';
         btn.appendChild(img);
         fig.appendChild(btn);
-        if (latest.sitePreview.caption) {
-          fig.appendChild(makeEl('figcaption', 'cl-preview-caption', latest.sitePreview.caption));
-        }
+        const cap = loc.previewCaption || latest.sitePreview.caption;
+        if (cap) fig.appendChild(makeEl('figcaption', 'cl-preview-caption', cap));
         card.appendChild(fig);
       }
 
       const actions = makeEl('div', 'cl-actions');
       if (latestInfo.downloadUrl) {
-        const dl = makeEl('a', 'btn btn-gold btn-sm', `Baixar v${ver}`);
+        const dl = makeEl('a', 'btn btn-gold btn-sm', tr('cl.downloadVer', { ver }));
         dl.href = latestInfo.downloadUrl;
         actions.appendChild(dl);
       }
-      const ghLink = makeEl('a', 'btn btn-ghost-border btn-sm', 'Ver release no GitHub');
+      const ghLink = makeEl('a', 'btn btn-ghost-border btn-sm', tr('cl.viewGh'));
       ghLink.href = `https://github.com/${repo}/releases/tag/v${ver}`;
       ghLink.target = '_blank';
       ghLink.rel = 'noopener noreferrer';
@@ -412,17 +482,17 @@
 
     if (older.length) {
       const olderWrap = makeEl('div', 'changelog-older');
-      olderWrap.appendChild(makeEl('h3', 'cl-older-heading', 'Versões anteriores'));
+      olderWrap.appendChild(makeEl('h3', 'cl-older-heading', tr('cl.older')));
       for (const rel of older) {
         const ver = String(rel.version || '').replace(/^v/i, '');
-        const loc = rel.locales?.['pt-BR'] || rel.locales?.en || {};
+        const loc = pickLocale(rel);
         const det = makeEl('details', 'changelog-accordion');
         det.id = `v${ver}`;
 
         const sum = makeEl('summary', 'cl-acc-summary');
         const left = makeEl('span', 'cl-acc-left');
         left.appendChild(makeEl('span', 'cl-version-pill cl-version-pill--muted', `v${ver}`));
-        if (rel.releasedAt) left.appendChild(makeEl('span', 'cl-date', formatBrDate(rel.releasedAt)));
+        if (rel.releasedAt) left.appendChild(makeEl('span', 'cl-date', formatDate(rel.releasedAt)));
         if (loc.summary) left.appendChild(makeEl('span', 'cl-acc-excerpt', loc.summary));
         sum.appendChild(left);
         det.appendChild(sum);
@@ -430,12 +500,12 @@
         const body = makeEl('div', 'cl-acc-body');
         if (loc.summary) body.appendChild(makeEl('p', 'cl-summary cl-summary--compact', loc.summary));
         const grid = makeEl('div', 'cl-grid');
-        const featCol = buildReleaseGroup('Novidades', loc.features, 'feat');
-        const fixCol = buildReleaseGroup('Correções & Segurança', loc.fixes, 'fix');
+        const featCol = buildReleaseGroup(tr('cl.features'), loc.features, 'feat');
+        const fixCol = buildReleaseGroup(tr('cl.fixes'), loc.fixes, 'fix');
         if (featCol) grid.appendChild(featCol);
         if (fixCol) grid.appendChild(fixCol);
         if (grid.childNodes.length) body.appendChild(grid);
-        const ghOld = makeEl('a', 'cl-old-gh-link', `Ver v${ver} no GitHub →`);
+        const ghOld = makeEl('a', 'cl-old-gh-link', tr('cl.viewOldGh', { ver }));
         ghOld.href = `https://github.com/${repo}/releases/tag/v${ver}`;
         ghOld.target = '_blank';
         ghOld.rel = 'noopener noreferrer';
@@ -448,23 +518,91 @@
 
     changelogMount.replaceChildren(frag);
 
-    const hash = (window.location.hash || '').replace(/^#/, '');
-    if (hash && /^v\d+\.\d+\.\d+$/.test(hash)) {
-      const target = document.getElementById(hash);
-      if (target) {
-        if (target.tagName === 'DETAILS') target.open = true;
-        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    if (allowScrollHash) {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (hash && /^v\d+\.\d+\.\d+$/.test(hash)) {
+        const target = document.getElementById(hash);
+        if (target) {
+          if (target.tagName === 'DETAILS') target.open = true;
+          target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
       }
     }
   };
+
+  /* 9. Apply Selected Website Language */
+  function applySiteLang(lang, { syncUrl = false } = {}) {
+    currentLang = I18N.normalizeLang(lang) || 'pt-BR';
+    document.documentElement.lang = currentLang;
+    document.title = tr('meta.title');
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', tr('meta.description'));
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = tr(key);
+    });
+    document.querySelectorAll('[data-i18n-rich]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-rich');
+      if (key) renderSafeRichText(el, tr(key));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (key) el.setAttribute('title', tr(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key) el.setAttribute('aria-label', tr(key));
+    });
+    document.querySelectorAll('[data-i18n-lb-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-lb-title');
+      if (key) el.dataset.lightboxTitle = tr(key);
+    });
+
+    document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
+    });
+
+    syncFaqButton();
+    syncMobileMenuAria();
+    document.querySelectorAll('.demo-pause-btn').forEach(syncPauseButtonLabel);
+    if (changelogData) renderChangelog(changelogData, { allowScrollHash: false });
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, currentLang);
+    } catch {
+      // ignore
+    }
+    if (syncUrl && window.history?.replaceState) {
+      const shortCode = currentLang === 'pt-BR' ? 'pt' : currentLang;
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', shortCode);
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }
+
+  document.querySelectorAll('.lang-btn[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applySiteLang(btn.dataset.lang, { syncUrl: true });
+    });
+  });
+
+  // Apply initial language before changelog fetch
+  applySiteLang(resolveInitialLang(), { syncUrl: false });
+
   if (changelogMount && window.location.protocol !== 'file:') {
     fetch('./changelog.json', { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => { if (data) renderChangelog(data); })
+      .then((data) => {
+        if (data) {
+          changelogData = data;
+          renderChangelog(data, { allowScrollHash: true });
+        }
+      })
       .catch(() => {});
   }
 
-  /* 9. Progressive Compositor-Only Scroll Reveals */
+  /* 10. Progressive Compositor-Only Scroll Reveals */
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('has-reveal');
     const revealItems = [...document.querySelectorAll('[data-reveal]')];

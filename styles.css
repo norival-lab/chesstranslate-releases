@@ -2367,3 +2367,102 @@ a.version-pill:hover {
     padding: 5px;
   }
 }
+
+/* ── Language Flag Switcher (Inline SVG flags) ────────────────────────── */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(11, 17, 28, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lang-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-btn[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--gold-400);
+  border-color: var(--gold-500);
+  background: var(--gold-tint);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+.lang-flag {
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  display: block;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.mobile-lang-row {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lang-switcher--mobile .lang-btn {
+  width: auto;
+  padding: 0 10px;
+  height: 30px;
+}
+
+.mobile-nav a.btn-gold {
+  color: var(--text-on-gold);
+}
+
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.quote-line {
+  display: block;
+  font-style: italic;
+}
+
+/* Collapse nav links slightly earlier so Cyrillic / Spanish labels never crowd flags */
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-actions .lang-switcher {
+    display: none;
+  }
+}
