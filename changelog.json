@@ -1,15 +1,98 @@
 {
-  "latestVersion": "3.0.1",
+  "latestVersion": "3.0.2",
   "repo": "norival-lab/chesstranslate-releases",
   "latest": {
-    "version": "3.0.1",
-    "installerName": "ChessTranslate-Setup-3.0.1.exe",
-    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.1/ChessTranslate-Setup-3.0.1.exe",
-    "sha256": "30dc9ec64246bf3963e5d23853421e5116818e10b5bcdd6296f265576f8a17f0",
-    "sizeBytes": 47236740,
-    "releasedAt": "2027-01-01"
+    "version": "3.0.2",
+    "installerName": "ChessTranslate-Setup-3.0.2.exe",
+    "downloadUrl": "https://github.com/norival-lab/chesstranslate-releases/releases/download/v3.0.2/ChessTranslate-Setup-3.0.2.exe",
+    "sha256": "dc1b8ba1e600a394faf241cd57578cc00339cbf2f3feecad8da609a055a3de6f",
+    "sizeBytes": 47252669,
+    "releasedAt": "2027-01-02"
   },
   "releases": [
+    {
+      "version": "3.0.2",
+      "releasedAt": "2027-01-02",
+      "notes": "Atualização v3.0.2: dicas de diagramas pré-detectados antes do envio para a IA (Gemini, ChatGPT, DeepSeek e Grok), cofre unificado DPAPI no Windows com migração única automática do Gerenciador de Credenciais (impede perda/sumiço de chaves após atualizações) e recorte blindado contra poeira de scanner, legendas próximas, grades 2×2 e caixas frouxas (validado em 10 livros / 120 páginas / 170 diagramas com 0 anomalias).",
+      "locales": {
+        "pt-BR": {
+          "summary": "Duas grandes melhorias de confiabilidade: a detecção local de tabuleiros agora orienta diretamente a IA antes da tradução (evitando diagramas pulados ou deslocados em qualquer provedor), e o cofre de chaves API no Windows foi unificado em DPAPI com migração automática para impedir sumiço de chaves após atualizações.",
+          "features": [
+            {
+              "title": "Dicas de diagramas pré-detectados (\"Detector Local → IA\")",
+              "description": "Antes de enviar a página para Gemini, ChatGPT, DeepSeek ou Grok, o app detecta localmente as coordenadas exatas `box_2d` de cada tabuleiro e as envia no prompt — reduzindo drasticamente erros de posição, caixas inventadas e diagramas ignorados em todos os provedores."
+            },
+            {
+              "title": "Cofre de chaves API unificado em DPAPI (fim do sumiço pós-atualização)",
+              "description": "No Windows, o cofre principal passa a ser DPAPI nativo (`secrets.dpapi.json`), eliminando a compilação C# (`csc.exe`) sensível a antivírus/SmartScreen após atualizações. Chaves antigas do Gerenciador de Credenciais são migradas automaticamente uma única vez (resolvendo split-brain sem ressuscitar chaves excluídas) e leituras degradadas nunca mais sobrescrevem `apiProfiles`."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Recorte blindado em scans antigos, grades 2×2 e caixas frouxas",
+              "description": "Proteção para tabuleiros já completos (`±8px`), tolerância a poeira de scanner e legendas próximas (ex.: Bobby Fischer Teaches Chess 1982), bloqueio de caixas fantasmas englobando grades 2×2 e aperto automático de caixas frouxas da IA. Auditado em 10 livros / 120 páginas / 170 diagramas com 0 anomalias."
+            }
+          ]
+        },
+        "en": {
+          "summary": "Two major reliability upgrades: local chessboard detection now feeds exact coordinates directly to the AI before translation (preventing misplaced or skipped diagrams across every provider), and the Windows API-key vault is now unified on native DPAPI with automatic migration so keys never disappear after updates.",
+          "features": [
+            {
+              "title": "Pre-detected diagram hints (\"Local Detector → AI\")",
+              "description": "Before sending a PDF page to Gemini, ChatGPT, DeepSeek, or Grok, the app detects exact `box_2d` coordinates locally and includes them in the prompt — drastically reducing misplaced boxes, hallucinated diagrams, and missed boards across all providers."
+            },
+            {
+              "title": "Unified DPAPI API-key vault (stops post-update key loss)",
+              "description": "Windows now uses native DPAPI (`secrets.dpapi.json`) as the primary vault, eliminating runtime C# (`csc.exe`) compilation that antivirus/SmartScreen could time out right after updates. Existing Windows Credential Manager keys are migrated automatically once (resolving split-brain safely without resurrecting deleted keys), and degraded reads never wipe `apiProfiles`."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Hardened cropping for noisy scans, 2×2 grids & loose AI boxes",
+              "description": "Complete-board expansion guard (`±8px`), scanner-dust and close-caption resistance (e.g. Bobby Fischer Teaches Chess 1982), enclosing-phantom rejection on 2×2 diagram grids, and automatic tightening of loose AI boxes. Audited across 10 books / 120 pages / 170 diagrams with 0 anomalies."
+            }
+          ]
+        },
+        "es": {
+          "summary": "Dos grandes mejoras de fiabilidad: la detección local de tableros ahora envía las coordenadas exactas a la IA antes de traducir (evitando diagramas desplazados o perdidos en cualquier proveedor), y la bóveda de claves API en Windows se unificó en DPAPI con migración automática para evitar que desaparezcan tras actualizar.",
+          "features": [
+            {
+              "title": "Pistas de diagramas predetectados (\"Detector Local → IA\")",
+              "description": "Antes de enviar la página a Gemini, ChatGPT, DeepSeek o Grok, la app detecta localmente los `box_2d` exactos de cada tablero y los incluye en el prompt — reduciendo drásticamente errores de ubicación y diagramas omitidos en todos los proveedores."
+            },
+            {
+              "title": "Bóveda unificada DPAPI (evita pérdida de claves al actualizar)",
+              "description": "En Windows el almacén principal pasa a ser DPAPI nativo (`secrets.dpapi.json`), eliminando la compilación C# (`csc.exe`) sensible a antivirus tras actualizar. Las claves antiguas del Administrador de Credenciales se migran automáticamente una sola vez y nunca se sobrescriben perfiles si una lectura falla."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Recorte blindado en escaneos antiguos, cuadrículas 2×2 y cajas amplias",
+              "description": "Protección para tableros completos (`±8px`), resistencia a polvo de escáner y pies cercanos (ej. Bobby Fischer Teaches Chess 1982), bloqueo de cajas fantasma sobre cuadrículas 2×2 y ajuste automático de cajas amplias. Auditado en 10 libros / 120 páginas / 170 diagramas con 0 anomalías."
+            }
+          ]
+        },
+        "ru": {
+          "summary": "Два крупных улучшения надёжности: локальный детектор теперь передаёт точные координаты диаграмм в ИИ ещё до перевода (предотвращая смещения и пропуски у всех провайдеров), а хранилище API-ключей в Windows переведено на единый DPAPI с автоматической миграцией, чтобы ключи больше не пропадали после обновлений.",
+          "features": [
+            {
+              "title": "Подсказки предвычисленных диаграмм («Локальный детектор → ИИ»)",
+              "description": "Перед отправкой страницы в Gemini, ChatGPT, DeepSeek или Grok приложение находит точные `box_2d` каждой доски локально и передаёт их в промпт — резко снижая число смещённых, пропущенных и ложных диаграмм у всех провайдеров."
+            },
+            {
+              "title": "Единое хранилище API-ключей DPAPI (защита после обновлений)",
+              "description": "В Windows основным хранилищем стал нативный DPAPI (`secrets.dpapi.json`) без компиляции C# (`csc.exe`), подверженной таймаутам антивируса после обновлений. Старые ключи из Диспетчера учётных данных мигрируют автоматически один раз, а временные сбои чтения больше не затирают `apiProfiles`."
+            }
+          ],
+          "fixes": [
+            {
+              "title": "Усиленная обрезка старых сканов, сеток 2×2 и широких рамок ИИ",
+              "description": "Ограничение расширения готовых досок (`±8px`), защита от пыли сканера и близких подписей (например, Bobby Fischer Teaches Chess 1982), отсечение фантомной рамки вокруг сеток 2×2 и автоматическое сжатие широких рамок ИИ. Проверено на 10 книгах / 120 страницах / 170 диаграммах: 0 аномалий."
+            }
+          ]
+        }
+      }
+    },
     {
       "version": "3.0.1",
       "releasedAt": "2027-01-01",
